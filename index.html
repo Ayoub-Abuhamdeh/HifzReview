@@ -478,7 +478,7 @@ function newWird(blank){
  if(!blank&&Q){const rec7=new Set(S.log.filter(e=>diff(td,e.d)<7).map(e=>e.u));done=juz.filter(j=>{const us=U.filter(u=>u.j===j);return us.length&&us.every(u=>rec7.has(u.id))})}
  S.settings.wird={juz,done,t:td};putSettings();
 }
-function ranges(a){const s=[...a].sort((x,y)=>x-y),out=[];for(let i=0;i<s.length;i++){let j=i;while(j+1<s.length&&s[j+1]===s[j]+1)j++;out.push(j-i>=2?ard(s[i])+"–"+ard(s[j]):j>i?ard(s[i])+"، "+ard(s[j]):ard(s[i]));i=j}return out.join("، ")}
+function ranges(a){const s=[...a].sort((x,y)=>x-y),out=[];for(let i=0;i<s.length;i++){let j=i;while(j+1<s.length&&s[j+1]===s[j]+1)j++;out.push(j-i>=2?"من "+ard(s[i])+" إلى "+ard(s[j]):j>i?ard(s[i])+"، "+ard(s[j]):ard(s[i]));i=j}return out.join("، ")}
 function juzCount(n){return n===1?"جزء واحد":n===2?"جزآن":n<=10?ard(n)+" أجزاء":ard(n)+" جزءاً"}
 function wirdMsg(){
  const w=S.settings.wird;if(!w)return "";const d=new Date();
