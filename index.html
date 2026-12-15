@@ -220,7 +220,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 .wj.sm{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));margin:0;width:100%}.wj.sm button{min-height:44px;font-size:17px}
 .seg3 button[aria-pressed=true]:not([class*="b-"]){background:var(--gold);color:#1b1404;font-weight:500}
 .sjv{max-width:760px;margin:12px auto;text-align:center}
-.sjv canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.sjv img{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
 .pick{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border-radius:12px;background:var(--gold);color:#1b1404;font-weight:700;cursor:pointer;position:relative}
 .pick input{position:absolute;opacity:0;width:1px;height:1px}
 .wbtns.top{margin-bottom:18px;gap:10px}.wbtns.top .wirdbtn{margin:0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
@@ -492,28 +492,8 @@ function vProgress(){
 const SJ=[7, 7, 19, 25, 32, 39, 47, 58, 62, 69, 73, 81, 87, 89, 91, 95, 101, 108, 116, 120, 126, 132, 138, 142, 146, 150, 155, 161, 166, 170, 173, 175, 176, 184, 188, 192, 195, 200, 206, 212, 217, 222, 226, 231, 233, 235, 238, 241, 244, 246, 249, 252, 255, 257, 261, 265, 270, 273, 274, 277, 279, 281, 282, 283, 284, 286, 287, 290, 293, 296, 298, 299, 302, 303, 305, 307, 309, 311, 313, 316, 317, 319, 320, 321, 322, 323, 324, 325, 326, 328, 329, 330, 331, 332, 332, 333, 334, 334, 335, 336, 336, 337, 337, 338, 339, 339, 340, 340, 341, 341, 341, 342, 342, 343];
 function sirajPage(s,a){const st=SJ[s-1],nx=s<114?SJ[s]:344;const n=Q?Q.a[s-1].length:1;return nx<=st?st:Math.min(nx,st+Math.floor((a-1)/n*(nx-st+1)))}
 function sjSurah(p){let s=1;for(let i=0;i<114;i++)if(SJ[i]<=p)s=i+1;return s}
-const SJF={state:"init",doc:null,n:0};
-function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("hifz",1);r.onupgradeneeded=()=>r.result.createObjectStore("files");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function idbGet(k){const db=await idb();return new Promise((res,rej)=>{const q=db.transaction("files").objectStore("files").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
-async function idbPut(k,v){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
-let pdfLib=null;
-function loadPdfLib(){if(pdfLib)return pdfLib;pdfLib=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="vendor/pdf.min.js";sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc="vendor/pdf.worker.min.js";res(window.pdfjsLib)};sc.onerror=rej;document.head.appendChild(sc)});return pdfLib}
-async function sjLoad(blob){
- try{const lib=await loadPdfLib();const buf=await blob.arrayBuffer();SJF.doc=await lib.getDocument({data:buf}).promise;SJF.n=SJF.doc.numPages;SJF.state="ready"}
- catch(e){console.warn(e);SJF.state="bad"}
- if(P&&P.kind==="siraj")drawPrac();
-}
-function sjOpen(page){
- if(SJF.state==="init"){SJF.state="loading";idbGet("siraj").then(b=>{if(b)return sjLoad(b);return fetch("siraj.pdf").then(r=>{if(!r.ok)throw 0;return r.blob()}).then(sjLoad)}).catch(()=>{SJF.state="none";if(P&&P.kind==="siraj")drawPrac()}).catch(()=>{SJF.state="none";if(P&&P.kind==="siraj")drawPrac()})}
- P={kind:"siraj",n:0,ok:0,page};$("#ses").classList.add("on");document.body.style.overflow="hidden";drawPrac();
-}
-let sjTask=null;
-async function sjRender(){
- const c=$("#sjc");if(!c||!SJF.doc||!P)return;const pn=P.page;
- if(sjTask){try{sjTask.cancel()}catch(e){}}
- try{const pg=await SJF.doc.getPage(pn);const w=Math.min(c.parentElement.clientWidth||700,760);const v0=pg.getViewport({scale:1});const sc=w/v0.width*(window.devicePixelRatio||1);const v=pg.getViewport({scale:sc});
-  c.width=v.width;c.height=v.height;sjTask=pg.render({canvasContext:c.getContext("2d"),viewport:v});await sjTask.promise;sjTask=null;const i=$("#sjin");if(i&&document.activeElement!==i)i.value=pn}catch(e){}
-}
+const SJN=350;
+function sjOpen(page){P={kind:"siraj",n:0,ok:0,page};$("#ses").classList.add("on");document.body.style.overflow="hidden";drawPrac()}
 
 /* ---------- daily message ---------- */
 function dmInit(){
@@ -686,12 +666,10 @@ function drawPrac(){
   ${pick!=null?`<div style="margin-top:12px"><button class="go2" id="pnext">${esc(t("newQ"))}</button></div>`:""}</div>`}
  else if(P.kind==="siraj"){
   const ss=Array.from({length:114},(_,i)=>i+1);const cur=sjSurah(P.page);
-  body=`<div class="sjv">${SJF.state==="none"||SJF.state==="bad"?`<div class="card"><p>${esc(t("sirajD"))}</p>${SJF.state==="bad"?`<p style="color:var(--weak)">${esc(t("sirajBad"))}</p>`:""}<label class="pick">${esc(t("sirajPick"))}<input type="file" id="sjfile" accept="application/pdf,.pdf"></label><p class="small muted">${esc(t("sirajNote"))}</p></div>`:
-  `<div class="pgnav" style="margin:0 0 10px"><select id="sjsur" aria-label="${esc(t("surahW"))}">${ss.map(x=>`<option value="${x}" ${x===cur?"selected":""}>${esc(Q.n[x-1])} · ${esc(t("pageAbbr"))} ${num(SJ[x-1])}</option>`).join("")}</select></div>
-  <div class="pgnav" style="margin:0 0 10px"><button class="ghost" data-sjp="1">${esc(t("nextP"))}</button><label class="small" for="sjin">${esc(t("page"))}</label><input type="number" id="sjin" min="1" max="${SJF.n||350}" value="${P.page}"><button class="ghost" data-sjp="-1">${esc(t("prevP"))}</button></div>
-  <canvas id="sjc"></canvas><p class="small muted" id="sjmsg">${SJF.state!=="ready"?esc(t("sirajLoading")):""}</p>
-  <label class="small muted" style="cursor:pointer;text-decoration:underline;position:relative">${esc(t("sirajChange"))}<input type="file" id="sjfile" accept="application/pdf,.pdf" style="position:absolute;opacity:0;width:1px;height:1px"></label>`}</div>`;
-  setTimeout(sjRender,0)}
+  body=`<div class="sjv"><div class="pgnav" style="margin:0 0 10px"><select id="sjsur" aria-label="${esc(t("surahW"))}">${ss.map(x=>`<option value="${x}" ${x===cur?"selected":""}>${esc(Q.n[x-1])} · ${esc(t("pageAbbr"))} ${num(SJ[x-1])}</option>`).join("")}</select></div>
+  <div class="pgnav" style="margin:0 0 10px"><button class="ghost" data-sjp="1">${esc(t("nextP"))}</button><label class="small" for="sjin">${esc(t("page"))}</label><input type="number" id="sjin" min="1" max="${SJN}" value="${P.page}"><button class="ghost" data-sjp="-1">${esc(t("prevP"))}</button></div>
+  <img id="sjimg" src="siraj/${P.page}.webp" alt="${esc(t("siraj"))} ${num(P.page)}" width="624" height="1011"></div>`;
+  if(P.page<SJN){const n=new Image();n.src="siraj/"+(P.page+1)+".webp"}}
  else if(P.kind==="daily"){const D=S.settings.dm,msg=dmMsg();
   const stp=(k,lab,min,max)=>`<label class="stp"><span>${esc(t(lab))}</span><button data-dv="${k}" data-by="-1" aria-label="-">−</button><input type="number" inputmode="numeric" id="dm_${k}" min="${min}" max="${max}" value="${D[k]}"><button data-dv="${k}" data-by="1" aria-label="+">+</button></label>`;
   const it=(k,lab,inner)=>`<div class="dit"><button data-don="${k}" aria-pressed="${!!D.on[k]}">${esc(t(lab))}</button>${D.on[k]&&inner?`<div class="in">${inner}</div>`:""}</div>`;
@@ -780,7 +758,7 @@ document.addEventListener("click",e=>{
   if(d.pf){const [u,i]=P.q;const r=rec(u.id);const f={...r.flags};P.n++;if(d.pf==="1"){P.ok++;f[i]=(f[i]||0)+1;if(f[i]>=3){delete f[i];toast(t("unflag"))}}else f[i]=0;putUnit(u.id,{...r,flags:f});nextPrac();return}
   if(d.pw){P.q.pick=+d.pw;P.n++;if(P.q.pick===P.q.u.s)P.ok++;drawPrac();return}
   if(b.id==="pnext"){nextPrac();return}
-  if(d.sjp){P.page=Math.max(1,Math.min(SJF.n||350,P.page+(+d.sjp)));drawPrac();return}
+  if(d.sjp){P.page=Math.max(1,Math.min(SJN,P.page+(+d.sjp)));drawPrac();$("#ses .sb").scrollTop=0;return}
   if(P.kind==="daily"){const D=S.settings.dm;
    if(d.don){D.on[d.don]=!D.on[d.don];dmSave();return}
    if(d.dexc){D.exc=d.dexc==="1";dmSave();return}
@@ -820,9 +798,8 @@ document.addEventListener("click",e=>{if(lp==="done"){e.stopImmediatePropagation
 document.addEventListener("input",e=>{
  if(e.target.id==="qf"){S.settings.qf=e.target.value;putSettings();applyFont();if(X)drawSes();else render();return}
  if(e.target.id&&e.target.id.startsWith("dm_")&&P&&P.kind==="daily"){const k=e.target.id.slice(3),v=+e.target.value;if(v>0){S.settings.dm[k]=v;putSettings();const m=dmMsg();$("#wmsg").textContent=m;const a=$("#ses a.wa");if(a)a.href="https://wa.me/?text="+encodeURIComponent(m)}return}
- if(e.target.id==="sjin"&&P){const v=+e.target.value;if(v>=1&&v<=(SJF.n||350)){P.page=v;sjRender()}return}
+ if(e.target.id==="sjin"&&P){const v=+e.target.value;if(v>=1&&v<=SJN){P.page=v;const im=$("#sjimg");if(im)im.src="siraj/"+v+".webp"}return}
  if(e.target.id==="sjsur"&&P){P.page=SJ[+e.target.value-1];drawPrac();return}
- if(e.target.id==="sjfile"&&P){const f=e.target.files&&e.target.files[0];if(f){SJF.doc=null;SJF.state="loading";drawPrac();idbPut("siraj",f).catch(()=>{}).finally(()=>sjLoad(f))}return}
  if(e.target.id==="pgin"&&P){const v=+e.target.value;if(v>=1&&v<=604){P.page=v;P.rev={};drawPrac();const i=$("#pgin");i&&i.focus()}return}
  if(e.target.id==="daily"){const v=Math.max(1,Math.min(60,+e.target.value||6));S.settings.daily=v;putSettings()}
  if(e.target.id==="fadeR"&&X){X.fade=+e.target.value;X.rev={};drawSes();const r=$("#fadeR");r&&r.focus()}
