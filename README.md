@@ -1,4 +1,4 @@
-# Hifz Review · مراجعة الحفظ
+# أوعية العلم · Awiyat al-Ilm
 
 A Quran memorization review app for strengthening surahs you already hold (set up for juz 23–30; you can pick any juz in Settings).
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hifz review</title>
+<title>أوعية العلم</title>
 <meta name="claude:search" content="A Quran memorization review app for strengthening surahs you already hold. Rate each juz and surah as strong, medium or weak, get a daily spaced-repetition review plan, and test yourself with next-ayah recall, fading words, ayah ordering and where-is-this-ayah quizzes. Uthmani text, English and Arabic interface, deep teal and gold design. Also called a hifz tracker, muraja'a planner or Quran revision schedule.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0c2f2b">
@@ -12,7 +12,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="مراجعة الحفظ">
+<meta name="apple-mobile-web-app-title" content="أوعية العلم">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -228,11 +228,11 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><svg viewBox="0 0 200 200"><path class="st" d="M100 12 L125.6 38.2 L162.2 37.8 L161.8 74.4 L188 100 L161.8 125.6 L162.2 162.2 L125.6 161.8 L100 188 L74.4 161.8 L37.8 162.2 L38.2 125.6 L12 100 L38.2 74.4 L37.8 37.8 L74.4 38.2 Z" fill="none" stroke="#c99a2e" stroke-width="6" stroke-linejoin="round"/><g class="sq"><rect x="62" y="62" width="76" height="76" fill="none" stroke="#c99a2e" stroke-width="5"/><rect x="62" y="62" width="76" height="76" fill="none" stroke="#c99a2e" stroke-width="5" transform="rotate(45 100 100)"/></g><circle class="dt" cx="100" cy="100" r="14" fill="#c99a2e"/></svg><div class="hi" id="spHi">السلام عليكم</div><div class="nm2" id="spNm"></div></div>
+<div id="splash" aria-hidden="true"><svg viewBox="0 0 200 200"><path class="st" d="M100 12 L125.6 38.2 L162.2 37.8 L161.8 74.4 L188 100 L161.8 125.6 L162.2 162.2 L125.6 161.8 L100 188 L74.4 161.8 L37.8 162.2 L38.2 125.6 L12 100 L38.2 74.4 L37.8 37.8 L74.4 38.2 Z" fill="none" stroke="#c99a2e" stroke-width="6" stroke-linejoin="round"/><g class="sq"><rect x="62" y="62" width="76" height="76" fill="none" stroke="#c99a2e" stroke-width="5"/><rect x="62" y="62" width="76" height="76" fill="none" stroke="#c99a2e" stroke-width="5" transform="rotate(45 100 100)"/></g><circle class="dt" cx="100" cy="100" r="14" fill="#c99a2e"/></svg><div class="hi" id="spHi">السلام عليكم</div><div class="nm2" id="spNm"></div><div style="opacity:0;animation:up .6s 1.3s ease-out forwards;font-size:15px;letter-spacing:.02em" id="spBr">أوعية العلم</div></div>
 <div id="onb" role="dialog" aria-modal="true"></div>
 <header>
  <div class="wrap top">
-  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l3.8 5.2 6.4-.6-.6 6.4L28 15l-3.4 2 .6 6.4-6.4-.6L15 28l-3.8-5.2-6.4.6.6-6.4L2 15l3.4-2-.6-6.4 6.4.6z" fill="none" stroke="#c99a2e" stroke-width="2"/><circle cx="15" cy="15" r="4" fill="#c99a2e"/></svg><span data-t="brand">Hifz review</span></div>
+  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l3.8 5.2 6.4-.6-.6 6.4L28 15l-3.4 2 .6 6.4-6.4-.6L15 28l-3.8-5.2-6.4.6.6-6.4L2 15l3.4-2-.6-6.4 6.4.6z" fill="none" stroke="#c99a2e" stroke-width="2"/><circle cx="15" cy="15" r="4" fill="#c99a2e"/></svg><span data-t="brand">أوعية العلم</span></div>
   <nav id="nav">
    <a href="#today" data-t="today">Today</a>
    <a href="#hifz" data-t="hifz">My hifz</a>
@@ -250,7 +250,7 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 <div id="toast" role="status"><span id="tmsg"></span><button id="tundo" data-t="undo">Undo</button></div>
 <script>
 {
-const T={en:{brand:"Hifz review",today:"Today",hifz:"My hifz",practice:"Practice",progress:"Progress",undo:"Undo",loading:"Loading the mushaf…",
+const T={en:{brand:"Awiyat al-Ilm",today:"Today",hifz:"My hifz",practice:"Practice",progress:"Progress",undo:"Undo",loading:"Loading the mushaf…",
 todayT:"Today's muraja'a",due:"due today",pages:"pages",streak:"day streak",weakU:"weak portions",
 mapKey:"Each bar is a juz, each block a surah portion sized by pages. A white dot means due.",strong:"Strong",medium:"Medium",weak:"Weak",unrated:"Not rated",
 start:"Review",planEmpty:"Nothing due today. Pick a weak surah from My hifz, or drill your weak spots.",more:"more due later today if you have time",showAll:"Show all due",
@@ -270,7 +270,7 @@ hardest:"Portions needing the most work",recent:"Recent reviews",noLog:"No revie
 syncA:"Saved to your account",syncL:"Saved on this device only",strengthSet:"{n} set to {s}",restored:"Backup restored",badJson:"That backup could not be read.",
 src:"Text: Uthmani script (Hafs, Madinah mushaf) from QUL by Tarteel, checked letter by letter against Tanzil Uthmani 1.1.",flagged:"Flagged",unflag:"Ayah unflagged",flagAdded:"Ayah flagged as weak",
 ofN:"{a} of {b}",done:"Done",dlB:"Download backup file",ulB:"Restore from backup file",bkRem:"Keep your progress safe",bkRemD:"Download a backup file, or sign in with Google so it saves itself.",bkLast:"Last backup: {d}",bkNever:"No backup yet",persOk:"This device will keep your data (protected storage on).",persNo:"The browser may clear data if the phone runs low on space. Install the app and keep backups.",gd:"Google Drive sync",gdD:"Saves your progress to your own Google Drive (a hidden app folder) and loads it on any device you sign in on.",gdIn:"Sign in with Google",gdOut:"Stop syncing",gdNow:"Sync now",gdOk:"Synced {d}",gdErr:"Sync failed. Try again.",gdBusy:"Syncing…",siraj:"Siraj: word meanings",sirajD:"Open al-Siraj fi Bayan Gharib al-Quran at the page for the surah you are reviewing.",sirajPick:"Choose the Siraj PDF from your device",sirajNote:"The book stays on this device only. You choose it once.",sirajLoading:"Opening the book…",sirajChange:"Use a different file",sirajBad:"That file could not be opened as a PDF.",dailyM:"Daily message",dmD:"Turn on what you did today. The app remembers your usual items and moves your new page forward each day.",dNew:"New memorization",dPage:"Page",dRep:"Repetitions",dCum:"Cumulative reading",dCumN:"Pages before it",dSiraj:"Siraj words for memorized part",dDone:"Done",dNot:"Not done",dWird:"Reading from the weekly wird",dRev:"Review pages",dFrom:"From",dTo:"To",dTam:"Strengthen a juz",dJuz:"Juz",dRest:"Rest day",dExc:"With excuse",wird:"Weekly wird",wirdD:"Tick the juz you finished this week, then copy the message for the group.",wirdJ:"Juz in your weekly wird",wirdTap:"Tap each juz you finished",allDone:"All done",noneDone:"Clear ticks",newWird:"New week",copyMsg:"Copy message",wa:"Send on WhatsApp",msgT:"Message",editJ:"Change wird juz",mushaf:"Mushaf pages",sim:"Similar verses",simD:"Ayahs that look alike, with the words that differ highlighted. Most mistakes happen here.",simQ:"Which one is this?",simQD:"Pick the surah and ayah of this exact wording.",noSim:"No closely similar ayahs in this portion.",page:"Page",pageAbbr:"p.",surahW:"Surah",mushafD:"Read and test by Madinah mushaf page (Hafs, 604 pages). Line breaks are approximate.",prevP:"Previous page",nextP:"Next page",similarTo:"Similar to",allV:"All versions",hello:"Peace be upon you",welcome:"Welcome, {n}",obName:"What should we call you?",obNameP:"Your name",obJuz:"Which juz have you memorized?",obJuzD:"Tap the juz you hold, or use a quarter of the Quran as a shortcut.",q1:"First quarter",q2:"Second quarter",q3:"Third quarter",q4:"Fourth quarter",selAll:"All 30",clear:"Clear",obStr:"How strong is each juz?",obStrD:"A rough guess is fine. You can change any surah later.",obPlan:"Your plan",obPlanD:"Weak portions come back every 1–3 days, strong ones every few weeks. Change the daily amount if you like.",memP:"pages memorized",perDay:"pages a day",cycle:"days for a full round",nextB:"Next",backB:"Back",startB:"Start reviewing",redo:"Redo setup",juzN:"{n} juz",install:"Install app",iosT:"Install on iPhone or iPad",iosD:"In Safari, tap the Share button, then choose Add to Home Screen.",qfont:"Quran font and size",prevA:"Ayah before"},
-ar:{brand:"مراجعة الحفظ",today:"اليوم",hifz:"حفظي",practice:"تدريب",progress:"التقدم",undo:"تراجع",loading:"جارٍ تحميل المصحف…",
+ar:{brand:"أوعية العلم",today:"اليوم",hifz:"حفظي",practice:"تدريب",progress:"التقدم",undo:"تراجع",loading:"جارٍ تحميل المصحف…",
 todayT:"مراجعة اليوم",due:"مستحقة اليوم",pages:"صفحات",streak:"أيام متتالية",weakU:"مقاطع ضعيفة",
 mapKey:"كل شريط جزء، وكل قطعة جزء من سورة بحجم صفحاتها. النقطة البيضاء تعني أنها مستحقة.",strong:"قوي",medium:"متوسط",weak:"ضعيف",unrated:"غير مقيّم",
 start:"راجع",planEmpty:"لا شيء مستحق اليوم. اختر سورة ضعيفة من «حفظي» أو درّب الآيات الضعيفة.",more:"مستحقة أيضاً إن كان لديك وقت",showAll:"أظهر كل المستحق",
@@ -818,7 +818,7 @@ const QUART=[[1,7],[8,15],[16,22],[23,30]];
 let O=null;
 function juzPages(j){if(!Q)return 20;const J=Q.j,[s0,a0]=J[j-1],[s1,a1]=j<30?J[j]:[115,1];let w=0;for(let s=s0;s<=Math.min(s1,114);s++){const from=s===s0?a0:1,to=s===s1?a1-1:Q.a[s-1].length;for(let i=from;i<=to;i++)w+=words(Q.a[s-1][i-1]).length}return w*PPW}
 function splash(){
- const sp=$("#splash");$("#spHi").textContent=t("hello");$("#spNm").textContent=S.settings.name?t("welcome",{n:S.settings.name}):t("brand");
+ const sp=$("#splash");$("#spHi").textContent=t("hello");$("#spNm").textContent=S.settings.name?t("welcome",{n:S.settings.name}):"";$("#spBr").textContent=t("brand");
  let gone=false;const hide=()=>{if(gone)return;gone=true;sp.classList.add("out");setTimeout(()=>sp.remove(),550);if(!S.settings.onboarded)openOnb()};
  sp.onclick=hide;setTimeout(hide,matchMedia("(prefers-reduced-motion: reduce)").matches?900:2300);
 }
