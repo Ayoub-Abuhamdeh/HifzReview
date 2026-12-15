@@ -219,6 +219,10 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 .stp input{width:76px;text-align:center}
 .wj.sm{grid-template-columns:repeat(auto-fill,minmax(52px,1fr));margin:0;width:100%}.wj.sm button{min-height:44px;font-size:17px}
 .seg3 button[aria-pressed=true]:not([class*="b-"]){background:var(--gold);color:#1b1404;font-weight:500}
+.sjv{max-width:760px;margin:12px auto;text-align:center}
+.sjv canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+.pick{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border-radius:12px;background:var(--gold);color:#1b1404;font-weight:700;cursor:pointer;position:relative}
+.pick input{position:absolute;opacity:0;width:1px;height:1px}
 </style>
 </head>
 <body>
@@ -263,7 +267,7 @@ kRev:"Reviews in 7 days",kPages:"Pages in 30 days",kStreak:"Day streak",kFlags:"
 hardest:"Portions needing the most work",recent:"Recent reviews",noLog:"No reviews yet. Your first review will show here.",when:"When",portion:"Portion",result:"Result",
 syncA:"Saved to your account",syncL:"Saved on this device only",strengthSet:"{n} set to {s}",restored:"Backup restored",badJson:"That backup could not be read.",
 src:"Text: Uthmani script (Hafs, Madinah mushaf) from QUL by Tarteel, checked letter by letter against Tanzil Uthmani 1.1.",flagged:"Flagged",unflag:"Ayah unflagged",flagAdded:"Ayah flagged as weak",
-ofN:"{a} of {b}",done:"Done",dailyM:"Daily message",dmD:"Turn on what you did today. The app remembers your usual items and moves your new page forward each day.",dNew:"New memorization",dPage:"Page",dRep:"Repetitions",dCum:"Cumulative reading",dCumN:"Pages before it",dSiraj:"Siraj words for memorized part",dDone:"Done",dNot:"Not done",dWird:"Reading from the weekly wird",dRev:"Review pages",dFrom:"From",dTo:"To",dTam:"Strengthen a juz",dJuz:"Juz",dRest:"Rest day",dExc:"With excuse",wird:"Weekly wird",wirdD:"Tick the juz you finished this week, then copy the message for the group.",wirdJ:"Juz in your weekly wird",wirdTap:"Tap each juz you finished",allDone:"All done",noneDone:"Clear ticks",newWird:"New week",copyMsg:"Copy message",wa:"Send on WhatsApp",msgT:"Message",editJ:"Change wird juz",mushaf:"Mushaf pages",sim:"Similar verses",simD:"Ayahs that look alike, with the words that differ highlighted. Most mistakes happen here.",simQ:"Which one is this?",simQD:"Pick the surah and ayah of this exact wording.",noSim:"No closely similar ayahs in this portion.",page:"Page",pageAbbr:"p.",surahW:"Surah",mushafD:"Read and test by Madinah mushaf page (Hafs, 604 pages). Line breaks are approximate.",prevP:"Previous page",nextP:"Next page",similarTo:"Similar to",allV:"All versions",hello:"Peace be upon you",welcome:"Welcome, {n}",obName:"What should we call you?",obNameP:"Your name",obJuz:"Which juz have you memorized?",obJuzD:"Tap the juz you hold, or use a quarter of the Quran as a shortcut.",q1:"First quarter",q2:"Second quarter",q3:"Third quarter",q4:"Fourth quarter",selAll:"All 30",clear:"Clear",obStr:"How strong is each juz?",obStrD:"A rough guess is fine. You can change any surah later.",obPlan:"Your plan",obPlanD:"Weak portions come back every 1–3 days, strong ones every few weeks. Change the daily amount if you like.",memP:"pages memorized",perDay:"pages a day",cycle:"days for a full round",nextB:"Next",backB:"Back",startB:"Start reviewing",redo:"Redo setup",juzN:"{n} juz",install:"Install app",iosT:"Install on iPhone or iPad",iosD:"In Safari, tap the Share button, then choose Add to Home Screen.",qfont:"Quran font and size",prevA:"Ayah before"},
+ofN:"{a} of {b}",done:"Done",siraj:"Siraj: word meanings",sirajD:"Open al-Siraj fi Bayan Gharib al-Quran at the page for the surah you are reviewing.",sirajPick:"Choose the Siraj PDF from your device",sirajNote:"The book stays on this device only. You choose it once.",sirajLoading:"Opening the book…",sirajChange:"Use a different file",sirajBad:"That file could not be opened as a PDF.",dailyM:"Daily message",dmD:"Turn on what you did today. The app remembers your usual items and moves your new page forward each day.",dNew:"New memorization",dPage:"Page",dRep:"Repetitions",dCum:"Cumulative reading",dCumN:"Pages before it",dSiraj:"Siraj words for memorized part",dDone:"Done",dNot:"Not done",dWird:"Reading from the weekly wird",dRev:"Review pages",dFrom:"From",dTo:"To",dTam:"Strengthen a juz",dJuz:"Juz",dRest:"Rest day",dExc:"With excuse",wird:"Weekly wird",wirdD:"Tick the juz you finished this week, then copy the message for the group.",wirdJ:"Juz in your weekly wird",wirdTap:"Tap each juz you finished",allDone:"All done",noneDone:"Clear ticks",newWird:"New week",copyMsg:"Copy message",wa:"Send on WhatsApp",msgT:"Message",editJ:"Change wird juz",mushaf:"Mushaf pages",sim:"Similar verses",simD:"Ayahs that look alike, with the words that differ highlighted. Most mistakes happen here.",simQ:"Which one is this?",simQD:"Pick the surah and ayah of this exact wording.",noSim:"No closely similar ayahs in this portion.",page:"Page",pageAbbr:"p.",surahW:"Surah",mushafD:"Read and test by Madinah mushaf page (Hafs, 604 pages). Line breaks are approximate.",prevP:"Previous page",nextP:"Next page",similarTo:"Similar to",allV:"All versions",hello:"Peace be upon you",welcome:"Welcome, {n}",obName:"What should we call you?",obNameP:"Your name",obJuz:"Which juz have you memorized?",obJuzD:"Tap the juz you hold, or use a quarter of the Quran as a shortcut.",q1:"First quarter",q2:"Second quarter",q3:"Third quarter",q4:"Fourth quarter",selAll:"All 30",clear:"Clear",obStr:"How strong is each juz?",obStrD:"A rough guess is fine. You can change any surah later.",obPlan:"Your plan",obPlanD:"Weak portions come back every 1–3 days, strong ones every few weeks. Change the daily amount if you like.",memP:"pages memorized",perDay:"pages a day",cycle:"days for a full round",nextB:"Next",backB:"Back",startB:"Start reviewing",redo:"Redo setup",juzN:"{n} juz",install:"Install app",iosT:"Install on iPhone or iPad",iosD:"In Safari, tap the Share button, then choose Add to Home Screen.",qfont:"Quran font and size",prevA:"Ayah before"},
 ar:{brand:"مراجعة الحفظ",today:"اليوم",hifz:"حفظي",practice:"تدريب",progress:"التقدم",undo:"تراجع",loading:"جارٍ تحميل المصحف…",
 todayT:"مراجعة اليوم",due:"مستحقة اليوم",pages:"صفحات",streak:"أيام متتالية",weakU:"مقاطع ضعيفة",
 mapKey:"كل شريط جزء، وكل قطعة جزء من سورة بحجم صفحاتها. النقطة البيضاء تعني أنها مستحقة.",strong:"قوي",medium:"متوسط",weak:"ضعيف",unrated:"غير مقيّم",
@@ -283,7 +287,7 @@ kRev:"مراجعات في ٧ أيام",kPages:"صفحات في ٣٠ يوماً",
 hardest:"المقاطع الأحوج للعمل",recent:"آخر المراجعات",noLog:"لا مراجعات بعد. ستظهر أول مراجعة هنا.",when:"متى",portion:"المقطع",result:"النتيجة",
 syncA:"محفوظ في حسابك",syncL:"محفوظ على هذا الجهاز فقط",strengthSet:"{n}: {s}",restored:"تم الاسترجاع",badJson:"تعذرت قراءة النسخة.",
 src:"النص: الرسم العثماني (رواية حفص، مصحف المدينة) من مكتبة QUL لـ Tarteel، مطابق حرفاً بحرف لنص تنزيل العثماني ١٫١.",flagged:"معلّمة",unflag:"أُزيل التعليم",flagAdded:"عُلّمت الآية كضعيفة",
-ofN:"{a} من {b}",done:"تم",dailyM:"الرسالة اليومية",dmD:"فعّل ما أنجزته اليوم. التطبيق يتذكر بنودك المعتادة ويقدّم صفحة الحفظ الجديدة تلقائياً كل يوم.",dNew:"حفظ جديد",dPage:"الصفحة",dRep:"عدد التكرار",dCum:"القراءة التراكمية",dCumN:"عدد الصفحات قبلها",dSiraj:"حفظ كلمات السراج للمحفوظ",dDone:"تم",dNot:"لم يتم",dWird:"قراءة من الورد الأسبوعي",dRev:"مراجعة صفحات",dFrom:"من",dTo:"إلى",dTam:"تمكين جزء",dJuz:"الجزء",dRest:"استراحة",dExc:"بعذر",wird:"الورد الأسبوعي",wirdD:"علّم الأجزاء التي أنهيتها هذا الأسبوع، ثم انسخ الرسالة للمجموعة.",wirdJ:"أجزاء وردك الأسبوعي",wirdTap:"اضغط على كل جزء أنهيته",allDone:"أنهيت الكل",noneDone:"إلغاء التعليم",newWird:"أسبوع جديد",copyMsg:"انسخ الرسالة",wa:"أرسل عبر واتساب",msgT:"الرسالة",editJ:"تعديل أجزاء الورد",mushaf:"صفحات المصحف",sim:"المتشابهات",simD:"آيات متشابهة في اللفظ، مع تمييز الكلمات المختلفة. هنا تقع أكثر الأخطاء.",simQ:"أيّ آية هذه؟",simQD:"اختر السورة والآية لهذا اللفظ بالتحديد.",noSim:"لا توجد آيات متشابهة بوضوح في هذا المقطع.",page:"صفحة",pageAbbr:"ص",surahW:"سورة",mushafD:"اقرأ واختبر نفسك بصفحات مصحف المدينة (حفص، ٦٠٤ صفحات). توزيع الأسطر تقريبي.",prevP:"الصفحة السابقة",nextP:"الصفحة التالية",similarTo:"تشبه",allV:"كل المواضع",hello:"السلام عليكم",welcome:"أهلاً {n}",obName:"ما اسمك؟",obNameP:"اسمك",obJuz:"ما الأجزاء التي تحفظها؟",obJuzD:"اضغط على الأجزاء التي تحفظها، أو اختر ربعاً من القرآن اختصاراً.",q1:"الربع الأول",q2:"الربع الثاني",q3:"الربع الثالث",q4:"الربع الرابع",selAll:"كل الأجزاء",clear:"مسح",obStr:"ما مستوى حفظك في كل جزء؟",obStrD:"التقدير التقريبي يكفي، ويمكنك تعديل أي سورة لاحقاً.",obPlan:"خطتك",obPlanD:"المقاطع الضعيفة تعود كل ١–٣ أيام، والقوية كل بضعة أسابيع. عدّل الكمية اليومية إن أردت.",memP:"صفحة محفوظة",perDay:"صفحات يومياً",cycle:"يوماً لختمة مراجعة كاملة",nextB:"التالي",backB:"السابق",startB:"ابدأ المراجعة",redo:"أعد الإعداد",juzN:"{n} أجزاء",install:"ثبّت التطبيق",iosT:"التثبيت على آيفون أو آيباد",iosD:"في Safari اضغط زر المشاركة، ثم اختر «إضافة إلى الشاشة الرئيسية».",qfont:"خط المصحف وحجمه",prevA:"الآية السابقة"}};
+ofN:"{a} من {b}",done:"تم",siraj:"السراج: معاني الغريب",sirajD:"افتح «السراج في بيان غريب القرآن» على صفحة السورة التي تراجعها.",sirajPick:"اختر ملف السراج (PDF) من جهازك",sirajNote:"يبقى الكتاب على هذا الجهاز فقط، وتختاره مرة واحدة.",sirajLoading:"جارٍ فتح الكتاب…",sirajChange:"استخدم ملفاً آخر",sirajBad:"تعذر فتح هذا الملف كـ PDF.",dailyM:"الرسالة اليومية",dmD:"فعّل ما أنجزته اليوم. التطبيق يتذكر بنودك المعتادة ويقدّم صفحة الحفظ الجديدة تلقائياً كل يوم.",dNew:"حفظ جديد",dPage:"الصفحة",dRep:"عدد التكرار",dCum:"القراءة التراكمية",dCumN:"عدد الصفحات قبلها",dSiraj:"حفظ كلمات السراج للمحفوظ",dDone:"تم",dNot:"لم يتم",dWird:"قراءة من الورد الأسبوعي",dRev:"مراجعة صفحات",dFrom:"من",dTo:"إلى",dTam:"تمكين جزء",dJuz:"الجزء",dRest:"استراحة",dExc:"بعذر",wird:"الورد الأسبوعي",wirdD:"علّم الأجزاء التي أنهيتها هذا الأسبوع، ثم انسخ الرسالة للمجموعة.",wirdJ:"أجزاء وردك الأسبوعي",wirdTap:"اضغط على كل جزء أنهيته",allDone:"أنهيت الكل",noneDone:"إلغاء التعليم",newWird:"أسبوع جديد",copyMsg:"انسخ الرسالة",wa:"أرسل عبر واتساب",msgT:"الرسالة",editJ:"تعديل أجزاء الورد",mushaf:"صفحات المصحف",sim:"المتشابهات",simD:"آيات متشابهة في اللفظ، مع تمييز الكلمات المختلفة. هنا تقع أكثر الأخطاء.",simQ:"أيّ آية هذه؟",simQD:"اختر السورة والآية لهذا اللفظ بالتحديد.",noSim:"لا توجد آيات متشابهة بوضوح في هذا المقطع.",page:"صفحة",pageAbbr:"ص",surahW:"سورة",mushafD:"اقرأ واختبر نفسك بصفحات مصحف المدينة (حفص، ٦٠٤ صفحات). توزيع الأسطر تقريبي.",prevP:"الصفحة السابقة",nextP:"الصفحة التالية",similarTo:"تشبه",allV:"كل المواضع",hello:"السلام عليكم",welcome:"أهلاً {n}",obName:"ما اسمك؟",obNameP:"اسمك",obJuz:"ما الأجزاء التي تحفظها؟",obJuzD:"اضغط على الأجزاء التي تحفظها، أو اختر ربعاً من القرآن اختصاراً.",q1:"الربع الأول",q2:"الربع الثاني",q3:"الربع الثالث",q4:"الربع الرابع",selAll:"كل الأجزاء",clear:"مسح",obStr:"ما مستوى حفظك في كل جزء؟",obStrD:"التقدير التقريبي يكفي، ويمكنك تعديل أي سورة لاحقاً.",obPlan:"خطتك",obPlanD:"المقاطع الضعيفة تعود كل ١–٣ أيام، والقوية كل بضعة أسابيع. عدّل الكمية اليومية إن أردت.",memP:"صفحة محفوظة",perDay:"صفحات يومياً",cycle:"يوماً لختمة مراجعة كاملة",nextB:"التالي",backB:"السابق",startB:"ابدأ المراجعة",redo:"أعد الإعداد",juzN:"{n} أجزاء",install:"ثبّت التطبيق",iosT:"التثبيت على آيفون أو آيباد",iosD:"في Safari اضغط زر المشاركة، ثم اختر «إضافة إلى الشاشة الرئيسية».",qfont:"خط المصحف وحجمه",prevA:"الآية السابقة"}};
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -460,7 +464,7 @@ function vHifz(){
 function vPractice(){
  const fc=flagCount();
  const c=(k,d,b,dis)=>`<div class="panel"><h2>${esc(t(k))}</h2><p class="muted">${esc(d)}</p><button class="go2" data-prac="${b}" ${dis?"disabled":""}>${esc(t("begin"))}</button></div>`;
- return `<div class="wbtns"><button class="wirdbtn" data-prac="daily"><span>${esc(t("dailyM"))}</span><span>${dailyBadge()}</span></button><button class="wirdbtn" data-prac="wird"><span>${esc(t("wird"))}</span><span>${wirdBadge()}</span></button></div><div class="grid2"><div>${c("weakSpots",fc?t("weakSpotsD"):t("noFlags"),"flags",!fc)}${c("where",t("whereD"),"where")}${c("simQ",t("simD"),"sim",!EX)}</div><div>${c("mushaf",t("mushafD"),"mushaf",!EX)}${c("links",t("linksD"),"links")}</div></div>`;
+ return `<div class="wbtns"><button class="wirdbtn" data-prac="daily"><span>${esc(t("dailyM"))}</span><span>${dailyBadge()}</span></button><button class="wirdbtn" data-prac="wird"><span>${esc(t("wird"))}</span><span>${wirdBadge()}</span></button></div><div class="grid2"><div>${c("weakSpots",fc?t("weakSpotsD"):t("noFlags"),"flags",!fc)}${c("where",t("whereD"),"where")}${c("simQ",t("simD"),"sim",!EX)}</div><div>${c("siraj",t("sirajD"),"siraj")}${c("mushaf",t("mushafD"),"mushaf",!EX)}${c("links",t("linksD"),"links")}</div></div>`;
 }
 function vProgress(){
  const td=today();
@@ -480,6 +484,33 @@ function vProgress(){
  <div class="key" style="opacity:1">${STR.map(s=>`<span><i class="s-${s}"></i>${esc(t(s))} ${pg(dist[s])}</span>`).join("")}</div>
  <h3 style="margin-top:24px">${esc(t("recent"))}</h3>${S.log.length?`<div class="scroll"><table><thead><tr><th>${esc(t("when"))}</th><th>${esc(t("portion"))}</th><th>${esc(t("result"))}</th><th>${esc(t("mistakes"))}</th></tr></thead><tbody>${S.log.slice(-12).reverse().map(e=>{const u=UM[e.u];return `<tr><td>${esc(num(e.d))}</td><td>${u?esc(uname(u)+" "+range(u)):esc(e.u)}</td><td>${esc(t(gl[e.g]))}</td><td>${num(e.m||0)}</td></tr>`}).join("")}</tbody></table></div>`:`<p class="muted">${esc(t("noLog"))}</p>`}</section>
  <aside><h3>${esc(t("hardest"))}</h3><div class="plan">${hard.length?hard.map(x=>itemHTML(x.u,x.r)).join(""):`<p class="muted">${esc(t("noLog"))}</p>`}</div></aside></div>`;
+}
+
+/* ---------- Siraj book ---------- */
+const SJ=[7, 7, 19, 25, 32, 39, 47, 58, 62, 69, 73, 81, 87, 89, 91, 95, 101, 108, 116, 120, 126, 132, 138, 142, 146, 150, 155, 161, 166, 170, 173, 175, 176, 184, 188, 192, 195, 200, 206, 212, 217, 222, 226, 231, 233, 235, 238, 241, 244, 246, 249, 252, 255, 257, 261, 265, 270, 273, 274, 277, 279, 281, 282, 283, 284, 286, 287, 290, 293, 296, 298, 299, 302, 303, 305, 307, 309, 311, 313, 316, 317, 319, 320, 321, 322, 323, 324, 325, 326, 328, 329, 330, 331, 332, 332, 333, 334, 334, 335, 336, 336, 337, 337, 338, 339, 339, 340, 340, 341, 341, 341, 342, 342, 343];
+function sirajPage(s,a){const st=SJ[s-1],nx=s<114?SJ[s]:344;const n=Q?Q.a[s-1].length:1;return nx<=st?st:Math.min(nx,st+Math.floor((a-1)/n*(nx-st+1)))}
+function sjSurah(p){let s=1;for(let i=0;i<114;i++)if(SJ[i]<=p)s=i+1;return s}
+const SJF={state:"init",doc:null,n:0};
+function idb(){return new Promise((res,rej)=>{const r=indexedDB.open("hifz",1);r.onupgradeneeded=()=>r.result.createObjectStore("files");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbGet(k){const db=await idb();return new Promise((res,rej)=>{const q=db.transaction("files").objectStore("files").get(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function idbPut(k,v){const db=await idb();return new Promise((res,rej)=>{const tx=db.transaction("files","readwrite");tx.objectStore("files").put(v,k);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error)})}
+let pdfLib=null;
+function loadPdfLib(){if(pdfLib)return pdfLib;pdfLib=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="vendor/pdf.min.js";sc.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc="vendor/pdf.worker.min.js";res(window.pdfjsLib)};sc.onerror=rej;document.head.appendChild(sc)});return pdfLib}
+async function sjLoad(blob){
+ try{const lib=await loadPdfLib();const buf=await blob.arrayBuffer();SJF.doc=await lib.getDocument({data:buf}).promise;SJF.n=SJF.doc.numPages;SJF.state="ready"}
+ catch(e){console.warn(e);SJF.state="bad"}
+ if(P&&P.kind==="siraj")drawPrac();
+}
+function sjOpen(page){
+ if(SJF.state==="init"){SJF.state="loading";idbGet("siraj").then(b=>{if(b)sjLoad(b);else{SJF.state="none";if(P&&P.kind==="siraj")drawPrac()}}).catch(()=>{SJF.state="none";if(P&&P.kind==="siraj")drawPrac()})}
+ P={kind:"siraj",n:0,ok:0,page};$("#ses").classList.add("on");document.body.style.overflow="hidden";drawPrac();
+}
+let sjTask=null;
+async function sjRender(){
+ const c=$("#sjc");if(!c||!SJF.doc||!P)return;const pn=P.page;
+ if(sjTask){try{sjTask.cancel()}catch(e){}}
+ try{const pg=await SJF.doc.getPage(pn);const w=Math.min(c.parentElement.clientWidth||700,760);const v0=pg.getViewport({scale:1});const sc=w/v0.width*(window.devicePixelRatio||1);const v=pg.getViewport({scale:sc});
+  c.width=v.width;c.height=v.height;sjTask=pg.render({canvasContext:c.getContext("2d"),viewport:v});await sjTask.promise;sjTask=null;const i=$("#sjin");if(i&&document.activeElement!==i)i.value=pn}catch(e){}
 }
 
 /* ---------- daily message ---------- */
@@ -598,7 +629,7 @@ function drawSes(){
   body=`<p class="small muted" style="max-width:900px;margin:16px auto 0">${esc(o.done?t("orderDone"):t("orderH"))} · ${esc(t("mistakes"))} ${num(o.bad)}</p><div class="ord">${o.sh.map(i=>`<button data-or="${i}" class="${o.got.includes(i)?"ok":""}">${esc(Q.a[u.s-1][i-1])} <span class="an">${o.got.includes(i)?"۝"+ard(i):""}</span></button>`).join("")}</div>${o.done?`<div style="text-align:center"><button class="go2" id="ordn">${esc(t("newQ"))}</button></div>`:""}`;
  }
  const sg=suggest(X.m);
- $("#ses").innerHTML=`<div class="sh"><div class="wrap"><div class="ttl"><span class="ar">${esc(Q.n[u.s-1])}</span><span>${esc(Q.e[u.s-1])} ${u.full?"":esc(range(u))}</span><span class="small" style="opacity:.8">${pg(u.pages)} ${esc(t("pages"))} · ${esc(t(r.st))}</span></div><button class="lang" id="sclose">${esc(t("close"))} ✕</button></div></div>
+ $("#ses").innerHTML=`<div class="sh"><div class="wrap"><div class="ttl"><span class="ar">${esc(Q.n[u.s-1])}</span><span>${esc(Q.e[u.s-1])} ${u.full?"":esc(range(u))}</span><span class="small" style="opacity:.8">${pg(u.pages)} ${esc(t("pages"))} · ${esc(t(r.st))}</span></div><button class="lang" id="sjopen">${esc(t("siraj"))}</button><button class="lang" id="sclose">${esc(t("close"))} ✕</button></div></div>
  <div class="wrap"><div class="modes">${modes.map(m=>`<button aria-pressed="${X.mode===m}" data-mode="${m}">${esc(t(m))}</button>`).join("")}</div></div>
  <div class="sb"><div class="wrap">${body}</div></div>
  <div class="sf"><div class="wrap"><span class="cnt"><button id="mminus" aria-label="−">−</button><b>${num(X.m)}</b><button id="mplus" aria-label="+">+</button><span class="small muted">${esc(t("mistakes"))}</span></span>
@@ -633,6 +664,7 @@ function nextPrac(){
   const ss=[...new Set(U.map(x=>x.s))];const idx=ss.indexOf(u.s);let near=ss.filter(s=>s!==u.s&&Math.abs(ss.indexOf(s)-idx)<=6).sort(()=>Math.random()-.5).slice(0,3);
   P.q={u,i,opts:[u.s,...near].sort(()=>Math.random()-.5),pick:null}}
  else if(P.kind==="daily"){dmInit()}
+ else if(P.kind==="siraj"){if(!P.page)P.page=sirajPage(U[0]?U[0].s:1,U[0]?U[0].from:1)}
  else if(P.kind==="wird"){const w=S.settings.wird;if(!w||diff(today(),w.t)>=7)newWird();}
  else if(P.kind==="mushaf"){if(!P.page)P.page=pageOf(gid(U[0].s,U[0].from));P.hide=P.hide||"none";P.rev={}}
  else if(P.kind==="sim"){const all=myAyahs().filter(([u,i])=>EX.m[gid(u.s,i)]);if(!all.length){closePrac();return}const [u,i]=all[Math.floor(Math.random()*all.length)];const g=gid(u.s,i);
@@ -650,6 +682,14 @@ function drawPrac(){
   body=`<div class="card"><div class="small muted">${esc(t("where"))} · ${esc(t("score"))} ${num(P.ok)}/${num(P.n)}</div><div class="ar">${esc(Q.a[u.s-1][i-1])}</div>
   <div class="opts">${opts.map(s=>`<button data-pw="${s}" class="${pick==null?"":s===u.s?"ok":s===pick?"bad":""}" ${pick!=null?"disabled":""}><span class="ar" style="font-size:calc(23px*var(--qs))">${esc(Q.n[s-1])}</span> · ${esc(Q.e[s-1])}${pick!=null&&s===u.s?" · "+num(i):""}</button>`).join("")}</div>
   ${pick!=null?`<div style="margin-top:12px"><button class="go2" id="pnext">${esc(t("newQ"))}</button></div>`:""}</div>`}
+ else if(P.kind==="siraj"){
+  const ss=Array.from({length:114},(_,i)=>i+1);const cur=sjSurah(P.page);
+  body=`<div class="sjv">${SJF.state==="none"||SJF.state==="bad"?`<div class="card"><p>${esc(t("sirajD"))}</p>${SJF.state==="bad"?`<p style="color:var(--weak)">${esc(t("sirajBad"))}</p>`:""}<label class="pick">${esc(t("sirajPick"))}<input type="file" id="sjfile" accept="application/pdf,.pdf"></label><p class="small muted">${esc(t("sirajNote"))}</p></div>`:
+  `<div class="pgnav" style="margin:0 0 10px"><select id="sjsur" aria-label="${esc(t("surahW"))}">${ss.map(x=>`<option value="${x}" ${x===cur?"selected":""}>${esc(Q.n[x-1])} · ${esc(t("pageAbbr"))} ${num(SJ[x-1])}</option>`).join("")}</select></div>
+  <div class="pgnav" style="margin:0 0 10px"><button class="ghost" data-sjp="1">${esc(t("nextP"))}</button><label class="small" for="sjin">${esc(t("page"))}</label><input type="number" id="sjin" min="1" max="${SJF.n||350}" value="${P.page}"><button class="ghost" data-sjp="-1">${esc(t("prevP"))}</button></div>
+  <canvas id="sjc"></canvas><p class="small muted" id="sjmsg">${SJF.state!=="ready"?esc(t("sirajLoading")):""}</p>
+  <label class="small muted" style="cursor:pointer;text-decoration:underline;position:relative">${esc(t("sirajChange"))}<input type="file" id="sjfile" accept="application/pdf,.pdf" style="position:absolute;opacity:0;width:1px;height:1px"></label>`}</div>`;
+  setTimeout(sjRender,0)}
  else if(P.kind==="daily"){const D=S.settings.dm,msg=dmMsg();
   const stp=(k,lab,min,max)=>`<label class="stp"><span>${esc(t(lab))}</span><button data-dv="${k}" data-by="-1" aria-label="-">−</button><input type="number" inputmode="numeric" id="dm_${k}" min="${min}" max="${max}" value="${D[k]}"><button data-dv="${k}" data-by="1" aria-label="+">+</button></label>`;
   const it=(k,lab,inner)=>`<div class="dit"><button data-don="${k}" aria-pressed="${!!D.on[k]}">${esc(t(lab))}</button>${D.on[k]&&inner?`<div class="in">${inner}</div>`:""}</div>`;
@@ -684,7 +724,7 @@ function drawPrac(){
  else{const s=q.s;const last=Q.a[s-2][Q.a[s-2].length-1];
   body=`<div class="card"><div class="small muted">${esc(Q.n[s-2])} · ${esc(Q.e[s-2])} → ${esc(t("nextOf"))} · ${esc(t("score"))} ${num(P.ok)}/${num(P.n)}</div><div class="ar">${esc(last)}</div>
   <div class="reveal">${q.rev?`<div class="small muted">${esc(Q.n[s-1])} · ${esc(Q.e[s-1])}</div><div class="ar">${esc(Q.a[s-1][0])}</div><div class="chips"><button class="g2" data-pl="1">${esc(t("gotIt"))}</button><button class="g0" data-pl="0">${esc(t("missed"))}</button></div>`:`<button class="go2" id="lrev">${esc(t("revealB"))}</button>`}</div></div>`}
- $("#ses").innerHTML=`<div class="sh"><div class="wrap"><div class="ttl"><span style="font-size:20px;font-weight:700">${esc(t({flags:"weakSpots",where:"where",links:"links",mushaf:"mushaf",sim:"sim",wird:"wird",daily:"dailyM"}[P.kind]))}</span></div><button class="lang" id="pclose">${esc(t("close"))} ✕</button></div></div><div class="sb"><div class="wrap">${body}</div></div>`;
+ $("#ses").innerHTML=`<div class="sh"><div class="wrap"><div class="ttl"><span style="font-size:20px;font-weight:700">${esc(t({flags:"weakSpots",where:"where",links:"links",mushaf:"mushaf",sim:"sim",wird:"wird",daily:"dailyM",siraj:"siraj"}[P.kind]))}</span></div><button class="lang" id="pclose">${esc(t("close"))} ✕</button></div></div><div class="sb"><div class="wrap">${body}</div></div>`;
 }
 
 /* ---------- events ---------- */
@@ -709,6 +749,7 @@ document.addEventListener("click",e=>{
  if(b.id==="redo"){openOnb();return}
  if(d.fs){S.settings.qs=Math.round(Math.max(.8,Math.min(1.8,(S.settings.qs||1.1)+(+d.fs)*.1))*10)/10;putSettings();applyFont();if(X)drawSes();else render();return}
  if(b.id==="showAll"){showAll=true;render();return}
+ if(d.prac==="siraj"){sjOpen(U[0]?sirajPage(U[0].s,U[0].from):1);return}
  if(d.prac){openPrac(d.prac);return}
  if(d.st&&d.juz){const j=+d.juz;S.settings.jst[j]=d.st;putSettings();setStrength(U.filter(u=>u.j===j).map(u=>u.id),d.st,t("juz")+" "+num(j));return}
  if(d.st&&d.unit){const u=UM[d.unit];setStrength([u.id],d.st,uname(u));return}
@@ -718,6 +759,7 @@ document.addEventListener("click",e=>{
  // session
  if(X){
   if(b.id==="sclose"){closeSes();return}
+  if(b.id==="sjopen"){const u=X.u;X=null;sjOpen(sirajPage(u.s,u.from));return}
   if(d.mode){X.mode=d.mode;drawSes();return}
   if(b.id==="mplus"){X.m++;drawSes();return}
   if(b.id==="mminus"){X.m=Math.max(0,X.m-1);drawSes();return}
@@ -736,6 +778,7 @@ document.addEventListener("click",e=>{
   if(d.pf){const [u,i]=P.q;const r=rec(u.id);const f={...r.flags};P.n++;if(d.pf==="1"){P.ok++;f[i]=(f[i]||0)+1;if(f[i]>=3){delete f[i];toast(t("unflag"))}}else f[i]=0;putUnit(u.id,{...r,flags:f});nextPrac();return}
   if(d.pw){P.q.pick=+d.pw;P.n++;if(P.q.pick===P.q.u.s)P.ok++;drawPrac();return}
   if(b.id==="pnext"){nextPrac();return}
+  if(d.sjp){P.page=Math.max(1,Math.min(SJF.n||350,P.page+(+d.sjp)));drawPrac();return}
   if(P.kind==="daily"){const D=S.settings.dm;
    if(d.don){D.on[d.don]=!D.on[d.don];dmSave();return}
    if(d.dexc){D.exc=d.dexc==="1";dmSave();return}
@@ -775,6 +818,9 @@ document.addEventListener("click",e=>{if(lp==="done"){e.stopImmediatePropagation
 document.addEventListener("input",e=>{
  if(e.target.id==="qf"){S.settings.qf=e.target.value;putSettings();applyFont();if(X)drawSes();else render();return}
  if(e.target.id&&e.target.id.startsWith("dm_")&&P&&P.kind==="daily"){const k=e.target.id.slice(3),v=+e.target.value;if(v>0){S.settings.dm[k]=v;putSettings();const m=dmMsg();$("#wmsg").textContent=m;const a=$("#ses a.wa");if(a)a.href="https://wa.me/?text="+encodeURIComponent(m)}return}
+ if(e.target.id==="sjin"&&P){const v=+e.target.value;if(v>=1&&v<=(SJF.n||350)){P.page=v;sjRender()}return}
+ if(e.target.id==="sjsur"&&P){P.page=SJ[+e.target.value-1];drawPrac();return}
+ if(e.target.id==="sjfile"&&P){const f=e.target.files&&e.target.files[0];if(f){SJF.doc=null;SJF.state="loading";drawPrac();idbPut("siraj",f).catch(()=>{}).finally(()=>sjLoad(f))}return}
  if(e.target.id==="pgin"&&P){const v=+e.target.value;if(v>=1&&v<=604){P.page=v;P.rev={};drawPrac();const i=$("#pgin");i&&i.focus()}return}
  if(e.target.id==="daily"){const v=Math.max(1,Math.min(60,+e.target.value||6));S.settings.daily=v;putSettings()}
  if(e.target.id==="fadeR"&&X){X.fade=+e.target.value;X.rev={};drawSes();const r=$("#fadeR");r&&r.focus()}

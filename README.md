@@ -19,3 +19,7 @@ Progress is saved in your browser (localStorage). Use **Settings → Backup** to
 `quran.json` holds the Uthmani script (Hafs, Madinah mushaf) from [QUL by Tarteel](https://qul.tarteel.ai/), as packaged in [quran-validator](https://www.npmjs.com/package/quran-validator). It was checked letter by letter against the [Tanzil](https://tanzil.net) Uthmani text 1.1 (CC BY 3.0), and all 6,236 ayahs match. Juz boundaries come from Tanzil's metadata.
 
 `extra.json` holds the first ayah of each of the 604 Madinah mushaf pages (Hafs), from [quran-meta](https://www.npmjs.com/package/quran-meta), and the list of similar verses (mutashabihat). The similar verses are found by comparing the words of every pair of ayahs, not taken from a scholarly list, so treat them as a study aid. The page view keeps the mushaf's page breaks but not its exact line breaks.
+
+## Siraj (word meanings)
+
+The app can open *al-Siraj fi Bayan Gharib al-Quran* (Dr. Muhammad al-Khudairi) at the page for the surah being reviewed. The book itself is not in this repository: each user picks their own PDF copy once, and it is kept in that browser only. Surah start pages are taken from the book's index; pages inside a surah are estimated. PDF rendering uses [PDF.js](https://mozilla.github.io/pdf.js/) 3.11.174 (Apache 2.0), in `vendor/`.
