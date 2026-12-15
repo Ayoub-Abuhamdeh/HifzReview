@@ -2,9 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hifz review</title>
 <meta name="claude:search" content="A Quran memorization review app for strengthening surahs you already hold. Rate each juz and surah as strong, medium or weak, get a daily spaced-repetition review plan, and test yourself with next-ayah recall, fading words, ayah ordering and where-is-this-ayah quizzes. Uthmani text, English and Arabic interface, deep teal and gold design. Also called a hifz tracker, muraja'a planner or Quran revision schedule.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0c2f2b">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مراجعة الحفظ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Scheherazade+New:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -21,7 +29,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:10px;padding:0 14px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
-header{background:var(--band);color:var(--bandink)}
+header{background:var(--band);color:var(--bandink);padding-top:env(safe-area-inset-top,0px)}
+.inst{background:var(--gold);color:#1b1404;border-color:var(--gold);font-weight:500}
+#ihelp{position:fixed;inset:auto 16px 16px;max-width:460px;margin-inline:auto;background:var(--bg);color:var(--ink);border:2px solid var(--gold);border-radius:16px;padding:16px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+#ihelp[hidden]{display:none}
 .top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding-block:10px}
 .brand{font-weight:700;font-size:18px;margin-inline-end:auto;display:flex;align-items:center;gap:10px}
 .brand svg{flex:none}
@@ -97,7 +108,8 @@ th{font-weight:500;color:var(--mut)}
 /* session */
 #ses{position:fixed;inset:0;background:var(--bg);z-index:20;display:none;flex-direction:column}
 #ses.on{display:flex}
-.sh{background:var(--band);color:var(--bandink)}
+.sh{background:var(--band);color:var(--bandink);padding-top:env(safe-area-inset-top,0px)}
+.sf{padding-bottom:env(safe-area-inset-bottom,0px)}
 .sh .wrap{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding-block:8px}
 .sh .ttl{margin-inline-end:auto;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
 .sh .ttl .ar{font-size:26px}
@@ -157,12 +169,14 @@ th{font-weight:500;color:var(--mut)}
    <a href="#practice" data-t="practice">Practice</a>
    <a href="#progress" data-t="progress">Progress</a>
   </nav>
+  <button class="lang inst" id="instBtn" hidden data-t="install">Install app</button>
   <button class="lang" id="langBtn">English</button>
  </div>
  <div class="wrap hero" id="hero"><h1 data-t="loading">Loading the mushaf…</h1><div class="load"><i id="lbar"></i></div><p class="sub small" id="lmsg"></p></div>
 </header>
 <main class="wrap" id="main"></main>
 <div id="ses" role="dialog" aria-modal="true"></div>
+<div id="ihelp" hidden role="dialog"><h3 data-t="iosT">Install on iPhone or iPad</h3><p class="small" data-t="iosD">In Safari, tap the Share button, then choose Add to Home Screen.</p><button class="go" id="ihclose" data-t="done">Done</button></div>
 <div id="toast" role="status"><span id="tmsg"></span><button id="tundo" data-t="undo">Undo</button></div>
 <script>
 {
@@ -185,7 +199,7 @@ kRev:"Reviews in 7 days",kPages:"Pages in 30 days",kStreak:"Day streak",kFlags:"
 hardest:"Portions needing the most work",recent:"Recent reviews",noLog:"No reviews yet. Your first review will show here.",when:"When",portion:"Portion",result:"Result",
 syncA:"Saved to your account",syncL:"Saved on this device only",strengthSet:"{n} set to {s}",restored:"Backup restored",badJson:"That backup could not be read.",
 src:"Text: Uthmani script (Hafs, Madinah mushaf) from QUL by Tarteel, checked letter by letter against Tanzil Uthmani 1.1.",flagged:"Flagged",unflag:"Ayah unflagged",flagAdded:"Ayah flagged as weak",
-ofN:"{a} of {b}",done:"Done",qfont:"Quran font and size",prevA:"Ayah before"},
+ofN:"{a} of {b}",done:"Done",install:"Install app",iosT:"Install on iPhone or iPad",iosD:"In Safari, tap the Share button, then choose Add to Home Screen.",qfont:"Quran font and size",prevA:"Ayah before"},
 ar:{brand:"مراجعة الحفظ",today:"اليوم",hifz:"حفظي",practice:"تدريب",progress:"التقدم",undo:"تراجع",loading:"جارٍ تحميل المصحف…",
 todayT:"مراجعة اليوم",due:"مستحقة اليوم",pages:"صفحات",streak:"أيام متتالية",weakU:"مقاطع ضعيفة",
 mapKey:"كل شريط جزء، وكل قطعة جزء من سورة بحجم صفحاتها. النقطة البيضاء تعني أنها مستحقة.",strong:"قوي",medium:"متوسط",weak:"ضعيف",unrated:"غير مقيّم",
@@ -205,7 +219,7 @@ kRev:"مراجعات في ٧ أيام",kPages:"صفحات في ٣٠ يوماً",
 hardest:"المقاطع الأحوج للعمل",recent:"آخر المراجعات",noLog:"لا مراجعات بعد. ستظهر أول مراجعة هنا.",when:"متى",portion:"المقطع",result:"النتيجة",
 syncA:"محفوظ في حسابك",syncL:"محفوظ على هذا الجهاز فقط",strengthSet:"{n}: {s}",restored:"تم الاسترجاع",badJson:"تعذرت قراءة النسخة.",
 src:"النص: الرسم العثماني (رواية حفص، مصحف المدينة) من مكتبة QUL لـ Tarteel، مطابق حرفاً بحرف لنص تنزيل العثماني ١٫١.",flagged:"معلّمة",unflag:"أُزيل التعليم",flagAdded:"عُلّمت الآية كضعيفة",
-ofN:"{a} من {b}",done:"تم",qfont:"خط المصحف وحجمه",prevA:"الآية السابقة"}};
+ofN:"{a} من {b}",done:"تم",install:"ثبّت التطبيق",iosT:"التثبيت على آيفون أو آيباد",iosD:"في Safari اضغط زر المشاركة، ثم اختر «إضافة إلى الشاشة الرئيسية».",qfont:"خط المصحف وحجمه",prevA:"الآية السابقة"}};
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -561,6 +575,17 @@ document.addEventListener("input",e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(X)closeSes();else if(P)closePrac()}});
 
+/* ---------- install ---------- */
+let bip=null;
+const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const ib=$("#instBtn");
+if(!standalone()&&ios&&location.protocol==="https:"&&!/claude/.test(location.host))ib.hidden=false;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();bip=e;ib.hidden=false});
+window.addEventListener("appinstalled",()=>{ib.hidden=true;bip=null});
+ib.onclick=async()=>{if(bip){bip.prompt();try{await bip.userChoice}catch(e){}bip=null;ib.hidden=true}else $("#ihelp").hidden=false};
+$("#ihclose").onclick=()=>{$("#ihelp").hidden=true};
+if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude/.test(location.host)){navigator.serviceWorker.register("sw.js").catch(e=>console.warn(e))}
 /* ---------- load ---------- */
 applyFont();setLang();
 (async()=>{

@@ -8,6 +8,10 @@ A Quran memorization review app for strengthening surahs you already hold (set u
 - Flag weak ayahs while reviewing and drill them later. Also "Where is this ayah?" and a surah-linking drill.
 - Arabic interface by default, with an English option. Choice of Quran font and size.
 
+## Install as an app
+
+Open https://ayoub-abuhamdeh.github.io/HifzReview/ and press **Install app** (Chrome, Edge, Android). On iPhone or iPad: Safari → Share → Add to Home Screen. Once installed it works offline.
+
 Progress is saved in your browser (localStorage). Use **Settings → Backup** to copy your data and restore it on another device.
 
 ## Quran text
