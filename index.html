@@ -199,6 +199,14 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 .simb .ref{font-size:14px;color:var(--mut);font-family:"IBM Plex Sans Arabic",sans-serif;direction:inherit}
 .pgnav{display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:12px}
 .pgnav input{width:90px;text-align:center}
+.wj{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin:10px 0}
+.wj button{border:2px solid var(--line);font-size:20px;font-weight:500;min-height:56px}
+.wj button[aria-pressed=true]{background:var(--strong);border-color:var(--strong);color:#fff}
+.wj button[aria-pressed=true]::before{content:"✓ "}
+.wj.ed button{font-size:16px;min-height:44px}.wj.ed button[aria-pressed=true]{background:var(--band);border-color:var(--band)}.wj.ed button[aria-pressed=true]::before{content:""}
+.msg{white-space:pre-wrap;direction:rtl;text-align:right;background:var(--card);border-radius:14px;padding:14px 16px;font-size:17px;line-height:1.8;border:1px solid var(--line)}
+.wa{background:#1fa855;color:#fff;font-weight:500}
+.wirdbtn{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;background:var(--gold);color:#1b1404;font-weight:700;font-size:18px;min-height:56px;margin-bottom:16px}
 </style>
 </head>
 <body>
@@ -243,7 +251,7 @@ kRev:"Reviews in 7 days",kPages:"Pages in 30 days",kStreak:"Day streak",kFlags:"
 hardest:"Portions needing the most work",recent:"Recent reviews",noLog:"No reviews yet. Your first review will show here.",when:"When",portion:"Portion",result:"Result",
 syncA:"Saved to your account",syncL:"Saved on this device only",strengthSet:"{n} set to {s}",restored:"Backup restored",badJson:"That backup could not be read.",
 src:"Text: Uthmani script (Hafs, Madinah mushaf) from QUL by Tarteel, checked letter by letter against Tanzil Uthmani 1.1.",flagged:"Flagged",unflag:"Ayah unflagged",flagAdded:"Ayah flagged as weak",
-ofN:"{a} of {b}",done:"Done",mushaf:"Mushaf pages",sim:"Similar verses",simD:"Ayahs that look alike, with the words that differ highlighted. Most mistakes happen here.",simQ:"Which one is this?",simQD:"Pick the surah and ayah of this exact wording.",noSim:"No closely similar ayahs in this portion.",page:"Page",pageAbbr:"p.",surahW:"Surah",mushafD:"Read and test by Madinah mushaf page (Hafs, 604 pages). Line breaks are approximate.",prevP:"Previous page",nextP:"Next page",similarTo:"Similar to",allV:"All versions",hello:"Peace be upon you",welcome:"Welcome, {n}",obName:"What should we call you?",obNameP:"Your name",obJuz:"Which juz have you memorized?",obJuzD:"Tap the juz you hold, or use a quarter of the Quran as a shortcut.",q1:"First quarter",q2:"Second quarter",q3:"Third quarter",q4:"Fourth quarter",selAll:"All 30",clear:"Clear",obStr:"How strong is each juz?",obStrD:"A rough guess is fine. You can change any surah later.",obPlan:"Your plan",obPlanD:"Weak portions come back every 1–3 days, strong ones every few weeks. Change the daily amount if you like.",memP:"pages memorized",perDay:"pages a day",cycle:"days for a full round",nextB:"Next",backB:"Back",startB:"Start reviewing",redo:"Redo setup",juzN:"{n} juz",install:"Install app",iosT:"Install on iPhone or iPad",iosD:"In Safari, tap the Share button, then choose Add to Home Screen.",qfont:"Quran font and size",prevA:"Ayah before"},
+ofN:"{a} of {b}",done:"Done",wird:"Weekly wird",wirdD:"Tick the juz you finished this week, then copy the message for the group.",wirdJ:"Juz in your weekly wird",wirdTap:"Tap each juz you finished",allDone:"All done",noneDone:"Clear ticks",newWird:"New week",copyMsg:"Copy message",wa:"Send on WhatsApp",msgT:"Message",editJ:"Change wird juz",mushaf:"Mushaf pages",sim:"Similar verses",simD:"Ayahs that look alike, with the words that differ highlighted. Most mistakes happen here.",simQ:"Which one is this?",simQD:"Pick the surah and ayah of this exact wording.",noSim:"No closely similar ayahs in this portion.",page:"Page",pageAbbr:"p.",surahW:"Surah",mushafD:"Read and test by Madinah mushaf page (Hafs, 604 pages). Line breaks are approximate.",prevP:"Previous page",nextP:"Next page",similarTo:"Similar to",allV:"All versions",hello:"Peace be upon you",welcome:"Welcome, {n}",obName:"What should we call you?",obNameP:"Your name",obJuz:"Which juz have you memorized?",obJuzD:"Tap the juz you hold, or use a quarter of the Quran as a shortcut.",q1:"First quarter",q2:"Second quarter",q3:"Third quarter",q4:"Fourth quarter",selAll:"All 30",clear:"Clear",obStr:"How strong is each juz?",obStrD:"A rough guess is fine. You can change any surah later.",obPlan:"Your plan",obPlanD:"Weak portions come back every 1–3 days, strong ones every few weeks. Change the daily amount if you like.",memP:"pages memorized",perDay:"pages a day",cycle:"days for a full round",nextB:"Next",backB:"Back",startB:"Start reviewing",redo:"Redo setup",juzN:"{n} juz",install:"Install app",iosT:"Install on iPhone or iPad",iosD:"In Safari, tap the Share button, then choose Add to Home Screen.",qfont:"Quran font and size",prevA:"Ayah before"},
 ar:{brand:"مراجعة الحفظ",today:"اليوم",hifz:"حفظي",practice:"تدريب",progress:"التقدم",undo:"تراجع",loading:"جارٍ تحميل المصحف…",
 todayT:"مراجعة اليوم",due:"مستحقة اليوم",pages:"صفحات",streak:"أيام متتالية",weakU:"مقاطع ضعيفة",
 mapKey:"كل شريط جزء، وكل قطعة جزء من سورة بحجم صفحاتها. النقطة البيضاء تعني أنها مستحقة.",strong:"قوي",medium:"متوسط",weak:"ضعيف",unrated:"غير مقيّم",
@@ -263,7 +271,7 @@ kRev:"مراجعات في ٧ أيام",kPages:"صفحات في ٣٠ يوماً",
 hardest:"المقاطع الأحوج للعمل",recent:"آخر المراجعات",noLog:"لا مراجعات بعد. ستظهر أول مراجعة هنا.",when:"متى",portion:"المقطع",result:"النتيجة",
 syncA:"محفوظ في حسابك",syncL:"محفوظ على هذا الجهاز فقط",strengthSet:"{n}: {s}",restored:"تم الاسترجاع",badJson:"تعذرت قراءة النسخة.",
 src:"النص: الرسم العثماني (رواية حفص، مصحف المدينة) من مكتبة QUL لـ Tarteel، مطابق حرفاً بحرف لنص تنزيل العثماني ١٫١.",flagged:"معلّمة",unflag:"أُزيل التعليم",flagAdded:"عُلّمت الآية كضعيفة",
-ofN:"{a} من {b}",done:"تم",mushaf:"صفحات المصحف",sim:"المتشابهات",simD:"آيات متشابهة في اللفظ، مع تمييز الكلمات المختلفة. هنا تقع أكثر الأخطاء.",simQ:"أيّ آية هذه؟",simQD:"اختر السورة والآية لهذا اللفظ بالتحديد.",noSim:"لا توجد آيات متشابهة بوضوح في هذا المقطع.",page:"صفحة",pageAbbr:"ص",surahW:"سورة",mushafD:"اقرأ واختبر نفسك بصفحات مصحف المدينة (حفص، ٦٠٤ صفحات). توزيع الأسطر تقريبي.",prevP:"الصفحة السابقة",nextP:"الصفحة التالية",similarTo:"تشبه",allV:"كل المواضع",hello:"السلام عليكم",welcome:"أهلاً {n}",obName:"ما اسمك؟",obNameP:"اسمك",obJuz:"ما الأجزاء التي تحفظها؟",obJuzD:"اضغط على الأجزاء التي تحفظها، أو اختر ربعاً من القرآن اختصاراً.",q1:"الربع الأول",q2:"الربع الثاني",q3:"الربع الثالث",q4:"الربع الرابع",selAll:"كل الأجزاء",clear:"مسح",obStr:"ما مستوى حفظك في كل جزء؟",obStrD:"التقدير التقريبي يكفي، ويمكنك تعديل أي سورة لاحقاً.",obPlan:"خطتك",obPlanD:"المقاطع الضعيفة تعود كل ١–٣ أيام، والقوية كل بضعة أسابيع. عدّل الكمية اليومية إن أردت.",memP:"صفحة محفوظة",perDay:"صفحات يومياً",cycle:"يوماً لختمة مراجعة كاملة",nextB:"التالي",backB:"السابق",startB:"ابدأ المراجعة",redo:"أعد الإعداد",juzN:"{n} أجزاء",install:"ثبّت التطبيق",iosT:"التثبيت على آيفون أو آيباد",iosD:"في Safari اضغط زر المشاركة، ثم اختر «إضافة إلى الشاشة الرئيسية».",qfont:"خط المصحف وحجمه",prevA:"الآية السابقة"}};
+ofN:"{a} من {b}",done:"تم",wird:"الورد الأسبوعي",wirdD:"علّم الأجزاء التي أنهيتها هذا الأسبوع، ثم انسخ الرسالة للمجموعة.",wirdJ:"أجزاء وردك الأسبوعي",wirdTap:"اضغط على كل جزء أنهيته",allDone:"أنهيت الكل",noneDone:"إلغاء التعليم",newWird:"أسبوع جديد",copyMsg:"انسخ الرسالة",wa:"أرسل عبر واتساب",msgT:"الرسالة",editJ:"تعديل أجزاء الورد",mushaf:"صفحات المصحف",sim:"المتشابهات",simD:"آيات متشابهة في اللفظ، مع تمييز الكلمات المختلفة. هنا تقع أكثر الأخطاء.",simQ:"أيّ آية هذه؟",simQD:"اختر السورة والآية لهذا اللفظ بالتحديد.",noSim:"لا توجد آيات متشابهة بوضوح في هذا المقطع.",page:"صفحة",pageAbbr:"ص",surahW:"سورة",mushafD:"اقرأ واختبر نفسك بصفحات مصحف المدينة (حفص، ٦٠٤ صفحات). توزيع الأسطر تقريبي.",prevP:"الصفحة السابقة",nextP:"الصفحة التالية",similarTo:"تشبه",allV:"كل المواضع",hello:"السلام عليكم",welcome:"أهلاً {n}",obName:"ما اسمك؟",obNameP:"اسمك",obJuz:"ما الأجزاء التي تحفظها؟",obJuzD:"اضغط على الأجزاء التي تحفظها، أو اختر ربعاً من القرآن اختصاراً.",q1:"الربع الأول",q2:"الربع الثاني",q3:"الربع الثالث",q4:"الربع الرابع",selAll:"كل الأجزاء",clear:"مسح",obStr:"ما مستوى حفظك في كل جزء؟",obStrD:"التقدير التقريبي يكفي، ويمكنك تعديل أي سورة لاحقاً.",obPlan:"خطتك",obPlanD:"المقاطع الضعيفة تعود كل ١–٣ أيام، والقوية كل بضعة أسابيع. عدّل الكمية اليومية إن أردت.",memP:"صفحة محفوظة",perDay:"صفحات يومياً",cycle:"يوماً لختمة مراجعة كاملة",nextB:"التالي",backB:"السابق",startB:"ابدأ المراجعة",redo:"أعد الإعداد",juzN:"{n} أجزاء",install:"ثبّت التطبيق",iosT:"التثبيت على آيفون أو آيباد",iosD:"في Safari اضغط زر المشاركة، ثم اختر «إضافة إلى الشاشة الرئيسية».",qfont:"خط المصحف وحجمه",prevA:"الآية السابقة"}};
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -419,7 +427,7 @@ function vToday(){
  return `${!S.settings.seen?`<div class="banner"><h3>${esc(t("setupT"))}</h3><p class="small" style="margin:0 0 10px">${esc(t("setupD"))}</p><a class="go" style="display:inline-flex;align-items:center;padding:0 16px;min-height:44px;border-radius:10px;text-decoration:none" href="#hifz">${esc(t("hifz"))}</a></div>`:""}
  <div class="grid2"><section><div class="plan">${plan.length?plan.map(x=>itemHTML(x.u,x.r)).join(""):`<div class="empty">${esc(t("planEmpty"))}</div>`}</div>
  ${rest.length?`<p class="muted small">${num(rest.length)} ${esc(t("more"))} · <button class="ghost" id="showAll">${esc(t("showAll"))}</button></p>`:""}</section>
- <aside><div class="panel"><h3>${esc(t("weakSpots"))} · ${num(fc)}</h3><p class="small muted">${esc(fc?t("weakSpotsD"):t("noFlags"))}</p>${fc?`<button class="go2" data-prac="flags">${esc(t("drill"))}</button>`:""}</div>
+ <aside><button class="wirdbtn" data-prac="wird"><span>${esc(t("wird"))}</span><span>${wirdBadge()}</span></button><div class="panel"><h3>${esc(t("weakSpots"))} · ${num(fc)}</h3><p class="small muted">${esc(fc?t("weakSpotsD"):t("noFlags"))}</p>${fc?`<button class="go2" data-prac="flags">${esc(t("drill"))}</button>`:""}</div>
  <div class="panel"><h3>${esc(t("where"))}</h3><p class="small muted">${esc(t("whereD"))}</p><button class="ghost" data-prac="where">${esc(t("begin"))}</button></div></aside></div>`;
 }
 function vHifz(){
@@ -440,7 +448,7 @@ function vHifz(){
 function vPractice(){
  const fc=flagCount();
  const c=(k,d,b,dis)=>`<div class="panel"><h2>${esc(t(k))}</h2><p class="muted">${esc(d)}</p><button class="go2" data-prac="${b}" ${dis?"disabled":""}>${esc(t("begin"))}</button></div>`;
- return `<div class="grid2"><div>${c("weakSpots",fc?t("weakSpotsD"):t("noFlags"),"flags",!fc)}${c("where",t("whereD"),"where")}${c("simQ",t("simD"),"sim",!EX)}</div><div>${c("mushaf",t("mushafD"),"mushaf",!EX)}${c("links",t("linksD"),"links")}</div></div>`;
+ return `<button class="wirdbtn" data-prac="wird"><span>${esc(t("wird"))}</span><span>${wirdBadge()}</span></button><div class="grid2"><div>${c("weakSpots",fc?t("weakSpotsD"):t("noFlags"),"flags",!fc)}${c("where",t("whereD"),"where")}${c("simQ",t("simD"),"sim",!EX)}</div><div>${c("mushaf",t("mushafD"),"mushaf",!EX)}${c("links",t("linksD"),"links")}</div></div>`;
 }
 function vProgress(){
  const td=today();
@@ -461,6 +469,32 @@ function vProgress(){
  <h3 style="margin-top:24px">${esc(t("recent"))}</h3>${S.log.length?`<div class="scroll"><table><thead><tr><th>${esc(t("when"))}</th><th>${esc(t("portion"))}</th><th>${esc(t("result"))}</th><th>${esc(t("mistakes"))}</th></tr></thead><tbody>${S.log.slice(-12).reverse().map(e=>{const u=UM[e.u];return `<tr><td>${esc(num(e.d))}</td><td>${u?esc(uname(u)+" "+range(u)):esc(e.u)}</td><td>${esc(t(gl[e.g]))}</td><td>${num(e.m||0)}</td></tr>`}).join("")}</tbody></table></div>`:`<p class="muted">${esc(t("noLog"))}</p>`}</section>
  <aside><h3>${esc(t("hardest"))}</h3><div class="plan">${hard.length?hard.map(x=>itemHTML(x.u,x.r)).join(""):`<p class="muted">${esc(t("noLog"))}</p>`}</div></aside></div>`;
 }
+
+/* ---------- weekly wird ---------- */
+const DAYS=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+function newWird(blank){
+ const td=today();const juz=[...(S.settings.wird&&blank?S.settings.wird.juz:S.settings.juz)].sort((a,b)=>a-b);
+ let done=[];
+ if(!blank&&Q){const rec7=new Set(S.log.filter(e=>diff(td,e.d)<7).map(e=>e.u));done=juz.filter(j=>{const us=U.filter(u=>u.j===j);return us.length&&us.every(u=>rec7.has(u.id))})}
+ S.settings.wird={juz,done,t:td};putSettings();
+}
+function ranges(a){const s=[...a].sort((x,y)=>x-y),out=[];for(let i=0;i<s.length;i++){let j=i;while(j+1<s.length&&s[j+1]===s[j]+1)j++;out.push(j-i>=2?ard(s[i])+"–"+ard(s[j]):j>i?ard(s[i])+"، "+ard(s[j]):ard(s[i]));i=j}return out.join("، ")}
+function juzCount(n){return n===1?"جزء واحد":n===2?"جزآن":n<=10?ard(n)+" أجزاء":ard(n)+" جزءاً"}
+function wirdMsg(){
+ const w=S.settings.wird;if(!w)return "";const d=new Date();
+ const rest=w.juz.filter(j=>!w.done.includes(j));
+ const L2=[];
+ L2.push("▫️ اليوم: "+DAYS[d.getDay()]);
+ L2.push("▫️ التاريخ: "+ard(d.getDate())+" / "+ard(d.getMonth()+1)+" / "+ard(d.getFullYear()));
+ L2.push("");
+ L2.push("📖 أجزاء الورد الأسبوعي ("+juzCount(w.juz.length)+"):");
+ L2.push(ranges(w.juz));
+ L2.push("");
+ if(!rest.length&&w.juz.length)L2.push("✅ تم بفضل الله مراجعة جميع أجزاء الورد");
+ else{L2.push("✅ تم بفضل الله:");L2.push(w.done.length?ranges(w.done):"—");L2.push("");L2.push("⏳ لم يتم بعد:");L2.push(ranges(rest))}
+ return L2.join("\n");
+}
+function wirdBadge(){const w=S.settings.wird;if(!w||diff(today(),w.t)>=7)return "";return ard(w.done.length)+" / "+ard(w.juz.length)}
 
 /* ---------- pages & similar verses ---------- */
 let EX=null,OFF=[0];
@@ -558,6 +592,7 @@ function nextPrac(){
  else if(P.kind==="where"){const all=myAyahs().filter(([u,i])=>words(Q.a[u.s-1][i-1]).length>=3);const [u,i]=all[Math.floor(Math.random()*all.length)];
   const ss=[...new Set(U.map(x=>x.s))];const idx=ss.indexOf(u.s);let near=ss.filter(s=>s!==u.s&&Math.abs(ss.indexOf(s)-idx)<=6).sort(()=>Math.random()-.5).slice(0,3);
   P.q={u,i,opts:[u.s,...near].sort(()=>Math.random()-.5),pick:null}}
+ else if(P.kind==="wird"){const w=S.settings.wird;if(!w||diff(today(),w.t)>=7)newWird();}
  else if(P.kind==="mushaf"){if(!P.page)P.page=pageOf(gid(U[0].s,U[0].from));P.hide=P.hide||"none";P.rev={}}
  else if(P.kind==="sim"){const all=myAyahs().filter(([u,i])=>EX.m[gid(u.s,i)]);if(!all.length){closePrac();return}const [u,i]=all[Math.floor(Math.random()*all.length)];const g=gid(u.s,i);
   P.q={g,opts:[g,...EX.m[g].slice(0,3)].sort(()=>Math.random()-.5),pick:null}}
@@ -574,6 +609,13 @@ function drawPrac(){
   body=`<div class="card"><div class="small muted">${esc(t("where"))} · ${esc(t("score"))} ${num(P.ok)}/${num(P.n)}</div><div class="ar">${esc(Q.a[u.s-1][i-1])}</div>
   <div class="opts">${opts.map(s=>`<button data-pw="${s}" class="${pick==null?"":s===u.s?"ok":s===pick?"bad":""}" ${pick!=null?"disabled":""}><span class="ar" style="font-size:calc(23px*var(--qs))">${esc(Q.n[s-1])}</span> · ${esc(Q.e[s-1])}${pick!=null&&s===u.s?" · "+num(i):""}</button>`).join("")}</div>
   ${pick!=null?`<div style="margin-top:12px"><button class="go2" id="pnext">${esc(t("newQ"))}</button></div>`:""}</div>`}
+ else if(P.kind==="wird"){const w=S.settings.wird,msg=wirdMsg();
+  body=`<div class="card" style="max-width:760px"><p class="muted" style="margin-top:0">${esc(t("wirdD"))}</p>
+  <h3>${esc(P.edit?t("editJ"):t("wirdTap"))}</h3>
+  ${P.edit?`<div class="wj ed">${Array.from({length:30},(_,i)=>i+1).map(j=>`<button data-wje="${j}" aria-pressed="${w.juz.includes(j)}">${num(j)}</button>`).join("")}</div>`:`<div class="wj">${w.juz.map(j=>`<button data-wj="${j}" aria-pressed="${w.done.includes(j)}">${num(j)}</button>`).join("")}</div>`}
+  <div class="chips">${P.edit?`<button class="go" id="wedit">${esc(t("done"))}</button>`:`<button class="go2" id="wall">${esc(t("allDone"))}</button><button class="ghost" id="wnone">${esc(t("noneDone"))}</button><button class="ghost" id="wedit">${esc(t("editJ"))}</button><button class="ghost" id="wnew">${esc(t("newWird"))}</button>`}</div>
+  <h3 style="margin-top:20px">${esc(t("msgT"))}</h3><div class="msg" id="wmsg">${esc(msg)}</div>
+  <div class="chips" style="margin-top:12px"><button class="go" id="wcopy">${esc(t("copyMsg"))}</button><a class="wa" style="display:inline-flex;align-items:center;padding:0 16px;min-height:44px;border-radius:10px;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${esc(t("wa"))}</a></div></div>`}
  else if(P.kind==="mushaf"){const p=P.page,g0=EX.p[p-1],g1=p<604?EX.p[p]-1:6236;let h="";
   for(let g=g0;g<=g1;g++){const [s2,a2]=sa(g);const cls=P.hide==="none"||P.rev[g]?"":(P.hide==="first"?"hid fw":"hid none");if(a2===1)h+=shd(s2);h+=`<span class="ay ${cls}" data-pg="${g}">${words(Q.a[s2-1][a2-1]).map((w,k)=>`<span class="w${k?"":" w0"}">${esc(w)}</span>`).join(" ")}<span class="an">\u06DD${ard(a2)}</span></span> `}
   body=`<div class="tool"><span class="seg3">${[["none","showA"],["first","firstW"],["all","hideAll"]].map(([k,l])=>`<button aria-pressed="${P.hide===k}" data-phide="${k}">${esc(t(l))}</button>`).join("")}</span>${fontCtl()}</div>
@@ -586,7 +628,7 @@ function drawPrac(){
  else{const s=q.s;const last=Q.a[s-2][Q.a[s-2].length-1];
   body=`<div class="card"><div class="small muted">${esc(Q.n[s-2])} · ${esc(Q.e[s-2])} → ${esc(t("nextOf"))} · ${esc(t("score"))} ${num(P.ok)}/${num(P.n)}</div><div class="ar">${esc(last)}</div>
   <div class="reveal">${q.rev?`<div class="small muted">${esc(Q.n[s-1])} · ${esc(Q.e[s-1])}</div><div class="ar">${esc(Q.a[s-1][0])}</div><div class="chips"><button class="g2" data-pl="1">${esc(t("gotIt"))}</button><button class="g0" data-pl="0">${esc(t("missed"))}</button></div>`:`<button class="go2" id="lrev">${esc(t("revealB"))}</button>`}</div></div>`}
- $("#ses").innerHTML=`<div class="sh"><div class="wrap"><div class="ttl"><span style="font-size:20px;font-weight:700">${esc(t({flags:"weakSpots",where:"where",links:"links",mushaf:"mushaf",sim:"sim"}[P.kind]))}</span></div><button class="lang" id="pclose">${esc(t("close"))} ✕</button></div></div><div class="sb"><div class="wrap">${body}</div></div>`;
+ $("#ses").innerHTML=`<div class="sh"><div class="wrap"><div class="ttl"><span style="font-size:20px;font-weight:700">${esc(t({flags:"weakSpots",where:"where",links:"links",mushaf:"mushaf",sim:"sim",wird:"wird"}[P.kind]))}</span></div><button class="lang" id="pclose">${esc(t("close"))} ✕</button></div></div><div class="sb"><div class="wrap">${body}</div></div>`;
 }
 
 /* ---------- events ---------- */
@@ -638,6 +680,15 @@ document.addEventListener("click",e=>{
   if(d.pf){const [u,i]=P.q;const r=rec(u.id);const f={...r.flags};P.n++;if(d.pf==="1"){P.ok++;f[i]=(f[i]||0)+1;if(f[i]>=3){delete f[i];toast(t("unflag"))}}else f[i]=0;putUnit(u.id,{...r,flags:f});nextPrac();return}
   if(d.pw){P.q.pick=+d.pw;P.n++;if(P.q.pick===P.q.u.s)P.ok++;drawPrac();return}
   if(b.id==="pnext"){nextPrac();return}
+  if(P.kind==="wird"){const w=S.settings.wird;
+   if(d.wj){const j=+d.wj;w.done=w.done.includes(j)?w.done.filter(x=>x!==j):[...w.done,j];putSettings();drawPrac();return}
+   if(d.wje){const j=+d.wje;w.juz=w.juz.includes(j)?w.juz.filter(x=>x!==j):[...w.juz,j].sort((a,b)=>a-b);w.done=w.done.filter(x=>w.juz.includes(x));putSettings();drawPrac();return}
+   if(b.id==="wall"){w.done=[...w.juz];putSettings();drawPrac();return}
+   if(b.id==="wnone"){w.done=[];putSettings();drawPrac();return}
+   if(b.id==="wedit"){P.edit=!P.edit;drawPrac();return}
+   if(b.id==="wnew"){newWird(true);drawPrac();return}
+   if(b.id==="wcopy"){const m=wirdMsg();const ok=()=>toast(t("copied"));(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(ok,()=>{const r=document.createRange();r.selectNodeContents($("#wmsg"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{document.execCommand("copy");ok()}catch(e){}});return}
+  }
   if(d.ps){P.q.pick=+d.ps;P.n++;if(P.q.pick===P.q.g)P.ok++;drawPrac();return}
   if(d.pp){P.page=Math.max(1,Math.min(604,P.page+(+d.pp)));P.rev={};drawPrac();$("#ses .sb").scrollTop=0;return}
   if(d.phide){P.hide=d.phide;P.rev={};drawPrac();return}
