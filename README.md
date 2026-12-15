@@ -1,0 +1,15 @@
+# Hifz Review · مراجعة الحفظ
+
+A Quran memorization review app for strengthening surahs you already hold (set up for juz 23–30; you can pick any juz in Settings).
+
+- Rate each juz and surah portion as strong, medium or weak.
+- A daily spaced-repetition plan puts weak portions first (every 1–3 days) and spaces strong ones out to a few weeks.
+- Self-tests: recite with ayahs hidden, recall the next ayah, fade words, put shuffled ayahs in order.
+- Flag weak ayahs while reviewing and drill them later. Also "Where is this ayah?" and a surah-linking drill.
+- Arabic interface by default, with an English option. Choice of Quran font and size.
+
+Progress is saved in your browser (localStorage). Use **Settings → Backup** to copy your data and restore it on another device.
+
+## Quran text
+
+`quran.json` holds the Uthmani script (Hafs, Madinah mushaf) from [QUL by Tarteel](https://qul.tarteel.ai/), as packaged in [quran-validator](https://www.npmjs.com/package/quran-validator). It was checked letter by letter against the [Tanzil](https://tanzil.net) Uthmani text 1.1 (CC BY 3.0), and all 6,236 ayahs match. Juz boundaries come from Tanzil's metadata.
