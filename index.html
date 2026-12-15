@@ -30,6 +30,8 @@ button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:10p
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding-inline:max(16px,4vw)}
 header{background:var(--band);color:var(--bandink);padding-top:env(safe-area-inset-top,0px)}
+.gear{display:inline-flex;align-items:center;justify-content:center;width:44px;min-height:44px;border-radius:10px;border:1px solid rgba(255,255,255,.3);color:var(--bandink)}
+.gear[aria-current=page]{background:var(--gold);color:#1b1404;border-color:var(--gold)}
 .inst{background:var(--gold);color:#1b1404;border-color:var(--gold);font-weight:500}
 #ihelp{position:fixed;inset:auto 16px 16px;max-width:460px;margin-inline:auto;background:var(--bg);color:var(--ink);border:2px solid var(--gold);border-radius:16px;padding:16px;z-index:40;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 #ihelp[hidden]{display:none}
@@ -246,6 +248,7 @@ input[type=time]{min-height:44px;border:1px solid var(--line);border-radius:10px
    <a href="#progress" data-t="progress">Progress</a>
   </nav>
   <button class="lang inst" id="instBtn" hidden data-t="install">Install app</button>
+  <a class="lang gear" id="gearBtn" href="#prefs" aria-label="Settings" data-t-aria="settings"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.4 13a7.6 7.6 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.5 7.5 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.5 7.5 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.6 7.6 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1a7.5 7.5 0 0 0 1.7 1l.4 2.6h4l.4-2.6a7.5 7.5 0 0 0 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg></a>
   <button class="lang" id="langBtn">English</button>
  </div>
  <div class="wrap hero" id="hero"><h1 data-t="loading">Loading the mushaf…</h1><div class="load"><i id="lbar"></i></div><p class="sub small" id="lmsg"></p></div>
@@ -407,13 +410,13 @@ function setLang(){
  $("#langBtn").textContent=L()==="ar"?"English":"العربية";
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
 }
-function route(){const h=location.hash.slice(1);return["today","hifz","practice","progress"].includes(h)?h:"today"}
+function route(){const h=location.hash.slice(1);return["today","hifz","practice","progress","prefs"].includes(h)?h:"today"}
 function render(){
  applyFont();if(!Q)return;setLang();
  const r=route();
- document.querySelectorAll("#nav a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+r?"page":"false"));
+ document.querySelectorAll("#nav a,#gearBtn").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+r?"page":"false"));$("#gearBtn").setAttribute("aria-label",t("settings"));
  renderHero(r);
- $("#main").innerHTML={today:vToday,hifz:vHifz,practice:vPractice,progress:vProgress}[r]()+`<p class="src">${esc(t("src"))}</p>`;
+ $("#main").innerHTML={today:vToday,hifz:vHifz,practice:vPractice,progress:vProgress,prefs:vPrefs}[r]()+`<p class="src">${esc(t("src"))}</p>`;
 }
 function dueList(){
  const td=today();
@@ -428,7 +431,7 @@ function flagCount(){let n=0;for(const k in S.units)n+=Object.keys(S.units[k].fl
 function renderHero(r){
  const due=dueList();const pages=due.reduce((a,x)=>a+x.u.pages,0);
  const weak=U.filter(u=>rec(u.id).st==="weak").length;
- const title={today:S.settings.name?t("welcome",{n:S.settings.name}):t("todayT"),hifz:t("hifz"),practice:t("practice"),progress:t("progress")}[r];
+ const title={today:S.settings.name?t("welcome",{n:S.settings.name}):t("todayT"),hifz:t("hifz"),practice:t("practice"),progress:t("progress"),prefs:t("settings")}[r];
  const rows=[...new Set(U.map(u=>u.j))].map(j=>{
   const us=U.filter(u=>u.j===j);
   return `<div class="mrow"><span>${esc(t("juz"))} ${num(j)}</span><div class="bar">${us.map(u=>{const x=rec(u.id);return `<button class="seg s-${x.st}" style="flex:${u.pages.toFixed(2)}" data-d="${x.due<=today()?1:0}" data-open="${u.id}" title="${esc(uname(u)+" "+range(u)+" · "+t(x.st))}" aria-label="${esc(uname(u)+" "+t(x.st))}"></button>`}).join("")}</div></div>`}).join("");
@@ -461,7 +464,10 @@ function vHifz(){
  ${js.map(j=>{const us=U.filter(u=>u.j===j);return `<div class="juz"><div class="juzh"><h3>${esc(t("juz"))} ${num(j)}</h3><span class="small muted">${esc(t("setAll"))}</span>${seg(S.settings.jst[j]||"",`data-juz="${j}" data-st`)}</div>
  ${us.map(u=>{const r=rec(u.id);return `<div class="row"><div><div class="nm"><span class="ar" style="font-size:calc(25px*var(--qs))">${esc(Q.n[u.s-1])}</span><span>${esc(Q.e[u.s-1])}</span><span class="small muted">${u.full?"":esc(range(u))+" · "}${pg(u.pages)} ${esc(t("pages"))}</span></div></div>
  <div class="due small muted"><button class="ghost" data-open="${u.id}">${esc(r.virgin?t("never"):dueLabel(r))} ›</button></div>${seg(r.st,`data-unit="${u.id}" data-st`)}</div>`}).join("")}</div>`}).join("")}
- <div class="panel"><h2>${esc(t("settings"))}</h2>
+`;
+}
+function vPrefs(){
+ return ` <div class="panel">
  <label class="f" for="daily">${esc(t("dailyP"))}<input type="number" id="daily" min="1" max="60" value="${S.settings.daily}" style="max-width:140px"></label>
  <p class="small" style="margin:16px 0 6px">${esc(t("juzIn"))}</p><div class="chips">${Array.from({length:30},(_,i)=>i+1).map(j=>`<button class="jz" aria-pressed="${S.settings.juz.includes(j)}" data-jz="${j}">${num(j)}</button>`).join("")}</div>
  <p class="small" style="margin:16px 0 6px">${esc(t("qfont"))}</p>${fontCtl()}
@@ -951,9 +957,9 @@ const TOUR=[
  ['[data-prac="wird"]',"الورد الأسبوعي: علّم الأجزاء التي أنهيتها هذا الأسبوع، وتُكتب رسالة المجموعة وحدها."],
  ['#hero .map',"خريطة حفظك: كل شريط جزء، والألوان تبيّن القوي والمتوسط والضعيف. اضغط على أي قطعة لتراجعها."],
  ['#main .item .go',"خطة اليوم: اضغط «راجع» لتسمّع، وجرّب الآية التالية والمتشابهات وصفحات المصحف، وزر «السراج» لمعاني الغريب."],
- ['#nav a[href="#hifz"]',"حفظي: قيّم كل سورة، وفي الأسفل الإعدادات: التذكير اليومي والنسخة الاحتياطية وحجم الخط."],
+ ['#nav a[href="#hifz"]',"حفظي: قيّم كل جزء وسورة (قوي، متوسط، ضعيف)."],
  ['#nav a[href="#practice"]',"تدريب: الآيات الضعيفة، أين هذه الآية؟، المتشابهات، صفحات المصحف، والسراج."],
- ['#langBtn',"بالتوفيق! يمكنك إعادة هذه الجولة من الإعدادات في «حفظي»."]
+ ['#gearBtn',"الإعدادات: التذكير اليومي، النسخة الاحتياطية، الخط وحجمه، الأجزاء المحفوظة، وإعادة هذه الجولة. بالتوفيق!"]
 ];
 function tour(i){
  let el=null;while(i<TOUR.length&&!(el=document.querySelector(TOUR[i][0])))i++;
