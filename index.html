@@ -436,11 +436,11 @@ function renderHero(r){
   const us=U.filter(u=>u.j===j);
   return `<div class="mrow"><span>${esc(t("juz"))} ${num(j)}</span><div class="bar">${us.map(u=>{const x=rec(u.id);return `<button class="seg s-${x.st}" style="flex:${u.pages.toFixed(2)}" data-d="${x.due<=today()?1:0}" data-open="${u.id}" title="${esc(uname(u)+" "+range(u)+" · "+t(x.st))}" aria-label="${esc(uname(u)+" "+t(x.st))}"></button>`}).join("")}</div></div>`}).join("");
  $("#hero").innerHTML=`<div class="wbtns top"><button class="wirdbtn" data-prac="daily"><span>${esc(t("dailyM"))}</span><span>${dailyBadge()}</span></button><button class="wirdbtn" data-prac="wird"><span>${esc(t("wird"))}</span><span>${wirdBadge()}</span></button></div><h1>${esc(title)}</h1>
- <div class="stats"><div class="stat g"><b>${num(due.length)}</b><span>${esc(t("due"))} · ${pg(pages)} ${esc(t("pages"))}</span></div>
+ ${r==="prefs"?"":`<div class="stats"><div class="stat g"><b>${num(due.length)}</b><span>${esc(t("due"))} · ${pg(pages)} ${esc(t("pages"))}</span></div>
  <div class="stat"><b>${num(weak)}</b><span>${esc(t("weakU"))}</span></div>
  <div class="stat"><b>${num(streak())}</b><span>${esc(t("streak"))}</span></div></div>
  <div class="map">${rows}</div>
- <div class="key"><span><i class="s-strong"></i>${esc(t("strong"))}</span><span><i class="s-medium"></i>${esc(t("medium"))}</span><span><i class="s-weak"></i>${esc(t("weak"))}</span><span>${esc(t("mapKey"))}</span><span>· ${esc(t(sync==="acct"?"syncA":"syncL"))}</span></div>`;
+ <div class="key"><span><i class="s-strong"></i>${esc(t("strong"))}</span><span><i class="s-medium"></i>${esc(t("medium"))}</span><span><i class="s-weak"></i>${esc(t("weak"))}</span><span>${esc(t("mapKey"))}</span><span>· ${esc(t(sync==="acct"?"syncA":"syncL"))}</span></div>`}`;
 }
 function itemHTML(u,r,btn=true){
  return `<div class="item"><span class="dot s-${r.st}"></span><div><div class="nm"><span class="ar">${esc(Q.n[u.s-1])}</span><span>${esc(Q.e[u.s-1])}</span></div>
