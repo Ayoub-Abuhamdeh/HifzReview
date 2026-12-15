@@ -223,6 +223,8 @@ mark{background:color-mix(in srgb,var(--gold) 35%,transparent);color:inherit;bor
 .sjv canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
 .pick{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 18px;border-radius:12px;background:var(--gold);color:#1b1404;font-weight:700;cursor:pointer;position:relative}
 .pick input{position:absolute;opacity:0;width:1px;height:1px}
+.wbtns.top{margin-bottom:18px;gap:10px}.wbtns.top .wirdbtn{margin:0;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.wbtns.top .wirdbtn+.wirdbtn{background:#eef6f2;color:#0c2f2b}
 </style>
 </head>
 <body>
@@ -424,7 +426,7 @@ function renderHero(r){
  const rows=[...new Set(U.map(u=>u.j))].map(j=>{
   const us=U.filter(u=>u.j===j);
   return `<div class="mrow"><span>${esc(t("juz"))} ${num(j)}</span><div class="bar">${us.map(u=>{const x=rec(u.id);return `<button class="seg s-${x.st}" style="flex:${u.pages.toFixed(2)}" data-d="${x.due<=today()?1:0}" data-open="${u.id}" title="${esc(uname(u)+" "+range(u)+" · "+t(x.st))}" aria-label="${esc(uname(u)+" "+t(x.st))}"></button>`}).join("")}</div></div>`}).join("");
- $("#hero").innerHTML=`<h1>${esc(title)}</h1>
+ $("#hero").innerHTML=`<div class="wbtns top"><button class="wirdbtn" data-prac="daily"><span>${esc(t("dailyM"))}</span><span>${dailyBadge()}</span></button><button class="wirdbtn" data-prac="wird"><span>${esc(t("wird"))}</span><span>${wirdBadge()}</span></button></div><h1>${esc(title)}</h1>
  <div class="stats"><div class="stat g"><b>${num(due.length)}</b><span>${esc(t("due"))} · ${pg(pages)} ${esc(t("pages"))}</span></div>
  <div class="stat"><b>${num(weak)}</b><span>${esc(t("weakU"))}</span></div>
  <div class="stat"><b>${num(streak())}</b><span>${esc(t("streak"))}</span></div></div>
@@ -443,7 +445,7 @@ function vToday(){
  return `${!S.settings.seen?`<div class="banner"><h3>${esc(t("setupT"))}</h3><p class="small" style="margin:0 0 10px">${esc(t("setupD"))}</p><a class="go" style="display:inline-flex;align-items:center;padding:0 16px;min-height:44px;border-radius:10px;text-decoration:none" href="#hifz">${esc(t("hifz"))}</a></div>`:""}
  <div class="grid2"><section><div class="plan">${plan.length?plan.map(x=>itemHTML(x.u,x.r)).join(""):`<div class="empty">${esc(t("planEmpty"))}</div>`}</div>
  ${rest.length?`<p class="muted small">${num(rest.length)} ${esc(t("more"))} · <button class="ghost" id="showAll">${esc(t("showAll"))}</button></p>`:""}</section>
- <aside><div class="wbtns"><button class="wirdbtn" data-prac="daily"><span>${esc(t("dailyM"))}</span><span>${dailyBadge()}</span></button><button class="wirdbtn" data-prac="wird"><span>${esc(t("wird"))}</span><span>${wirdBadge()}</span></button></div><div class="panel"><h3>${esc(t("weakSpots"))} · ${num(fc)}</h3><p class="small muted">${esc(fc?t("weakSpotsD"):t("noFlags"))}</p>${fc?`<button class="go2" data-prac="flags">${esc(t("drill"))}</button>`:""}</div>
+ <aside><div class="panel"><h3>${esc(t("weakSpots"))} · ${num(fc)}</h3><p class="small muted">${esc(fc?t("weakSpotsD"):t("noFlags"))}</p>${fc?`<button class="go2" data-prac="flags">${esc(t("drill"))}</button>`:""}</div>
  <div class="panel"><h3>${esc(t("where"))}</h3><p class="small muted">${esc(t("whereD"))}</p><button class="ghost" data-prac="where">${esc(t("begin"))}</button></div></aside></div>`;
 }
 function vHifz(){
@@ -464,7 +466,7 @@ function vHifz(){
 function vPractice(){
  const fc=flagCount();
  const c=(k,d,b,dis)=>`<div class="panel"><h2>${esc(t(k))}</h2><p class="muted">${esc(d)}</p><button class="go2" data-prac="${b}" ${dis?"disabled":""}>${esc(t("begin"))}</button></div>`;
- return `<div class="wbtns"><button class="wirdbtn" data-prac="daily"><span>${esc(t("dailyM"))}</span><span>${dailyBadge()}</span></button><button class="wirdbtn" data-prac="wird"><span>${esc(t("wird"))}</span><span>${wirdBadge()}</span></button></div><div class="grid2"><div>${c("weakSpots",fc?t("weakSpotsD"):t("noFlags"),"flags",!fc)}${c("where",t("whereD"),"where")}${c("simQ",t("simD"),"sim",!EX)}</div><div>${c("siraj",t("sirajD"),"siraj")}${c("mushaf",t("mushafD"),"mushaf",!EX)}${c("links",t("linksD"),"links")}</div></div>`;
+ return `<div class="grid2"><div>${c("weakSpots",fc?t("weakSpotsD"):t("noFlags"),"flags",!fc)}${c("where",t("whereD"),"where")}${c("simQ",t("simD"),"sim",!EX)}</div><div>${c("siraj",t("sirajD"),"siraj")}${c("mushaf",t("mushafD"),"mushaf",!EX)}${c("links",t("linksD"),"links")}</div></div>`;
 }
 function vProgress(){
  const td=today();
