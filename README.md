@@ -17,3 +17,5 @@ Progress is saved in your browser (localStorage). Use **Settings → Backup** to
 ## Quran text
 
 `quran.json` holds the Uthmani script (Hafs, Madinah mushaf) from [QUL by Tarteel](https://qul.tarteel.ai/), as packaged in [quran-validator](https://www.npmjs.com/package/quran-validator). It was checked letter by letter against the [Tanzil](https://tanzil.net) Uthmani text 1.1 (CC BY 3.0), and all 6,236 ayahs match. Juz boundaries come from Tanzil's metadata.
+
+`extra.json` holds the first ayah of each of the 604 Madinah mushaf pages (Hafs), from [quran-meta](https://www.npmjs.com/package/quran-meta), and the list of similar verses (mutashabihat). The similar verses are found by comparing the words of every pair of ayahs, not taken from a scholarly list, so treat them as a study aid. The page view keeps the mushaf's page breaks but not its exact line breaks.
