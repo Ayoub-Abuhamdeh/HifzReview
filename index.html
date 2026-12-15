@@ -157,9 +157,44 @@ th{font-weight:500;color:var(--mut)}
 .load i{display:block;height:100%;background:var(--gold);width:0}
 .empty{padding:22px;border:1px dashed var(--line);border-radius:14px;text-align:center}
 .src{font-size:13px;color:var(--mut);margin-top:30px}
+
+#splash{position:fixed;inset:0;z-index:60;background:radial-gradient(circle at 50% 40%,#134a43,#0c2f2b 60%,#071c19);color:#eef6f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;transition:opacity .5s;cursor:pointer;padding:24px}
+#splash.out{opacity:0;pointer-events:none}
+#splash svg{width:min(42vw,180px);height:auto}
+#splash .st{stroke-dasharray:1000;stroke-dashoffset:1000;animation:draw 1.4s ease-out forwards}
+#splash .sq{transform-origin:50% 50%;animation:spin 1.6s ease-out forwards;opacity:0}
+#splash .dt{transform-origin:50% 50%;animation:pop .5s .9s ease-out forwards;transform:scale(0)}
+#splash .hi{font-size:clamp(30px,6vw,46px);font-weight:700;opacity:0;animation:up .6s .7s ease-out forwards}
+#splash .nm2{font-size:clamp(20px,3.6vw,26px);color:#e0b85a;opacity:0;animation:up .6s 1s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{from{transform:rotate(-90deg) scale(.4);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#onb{position:fixed;inset:0;z-index:50;background:var(--band);color:var(--bandink);overflow-y:auto;display:none;padding:max(24px,env(safe-area-inset-top)) 0 max(24px,env(safe-area-inset-bottom))}
+#onb.on{display:block}
+#onb .box{max-width:720px;margin:0 auto;padding-inline:max(16px,4vw)}
+#onb .steps{display:flex;gap:6px;margin-bottom:24px}#onb .steps i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.2)}#onb .steps i.on{background:var(--gold)}
+#onb input[type=text]{width:100%;font-size:22px;min-height:56px;border-radius:12px;border:2px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;padding:8px 14px}
+#onb .qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:14px 0}
+#onb .qs button{border:2px solid rgba(255,255,255,.3);color:#fff;text-align:start;padding:10px 14px;line-height:1.3}
+#onb .qs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#1b1404}
+#onb .qs small{display:block;opacity:.8;font-size:14px}
+#onb .jg{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+#onb .jg button{border:1px solid rgba(255,255,255,.3);color:#fff;font-size:18px;padding:0}
+#onb .jg button[aria-pressed=true]{background:#eef6f2;color:#0c2f2b;border-color:#eef6f2;font-weight:700}
+#onb .nav2{display:flex;gap:10px;justify-content:space-between;margin-top:28px;flex-wrap:wrap}
+#onb .ghost{border-color:rgba(255,255,255,.35);color:#fff}
+#onb .jr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15);flex-wrap:wrap}
+#onb .seg3{border-color:rgba(255,255,255,.3)}#onb .seg3 button{color:#fff}
+#onb .plan2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px;margin:18px 0}
+#onb .plan2 b{display:block;font-size:clamp(30px,5vw,44px);line-height:1.1;color:var(--gold)}
+#onb .step{display:inline-flex;align-items:center;gap:8px}#onb .step button{border:1px solid rgba(255,255,255,.35);color:#fff;width:48px;padding:0;font-size:22px}
+@media(prefers-reduced-motion:reduce){#splash *{animation:none!important;opacity:1!important;transform:none!important;stroke-dashoffset:0!important}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><svg viewBox="0 0 200 200"><path class="st" d="M100 12 L125.6 38.2 L162.2 37.8 L161.8 74.4 L188 100 L161.8 125.6 L162.2 162.2 L125.6 161.8 L100 188 L74.4 161.8 L37.8 162.2 L38.2 125.6 L12 100 L38.2 74.4 L37.8 37.8 L74.4 38.2 Z" fill="none" stroke="#c99a2e" stroke-width="6" stroke-linejoin="round"/><g class="sq"><rect x="62" y="62" width="76" height="76" fill="none" stroke="#c99a2e" stroke-width="5"/><rect x="62" y="62" width="76" height="76" fill="none" stroke="#c99a2e" stroke-width="5" transform="rotate(45 100 100)"/></g><circle class="dt" cx="100" cy="100" r="14" fill="#c99a2e"/></svg><div class="hi" id="spHi">السلام عليكم</div><div class="nm2" id="spNm"></div></div>
+<div id="onb" role="dialog" aria-modal="true"></div>
 <header>
  <div class="wrap top">
   <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l3.8 5.2 6.4-.6-.6 6.4L28 15l-3.4 2 .6 6.4-6.4-.6L15 28l-3.8-5.2-6.4.6.6-6.4L2 15l3.4-2-.6-6.4 6.4.6z" fill="none" stroke="#c99a2e" stroke-width="2"/><circle cx="15" cy="15" r="4" fill="#c99a2e"/></svg><span data-t="brand">Hifz review</span></div>
@@ -199,7 +234,7 @@ kRev:"Reviews in 7 days",kPages:"Pages in 30 days",kStreak:"Day streak",kFlags:"
 hardest:"Portions needing the most work",recent:"Recent reviews",noLog:"No reviews yet. Your first review will show here.",when:"When",portion:"Portion",result:"Result",
 syncA:"Saved to your account",syncL:"Saved on this device only",strengthSet:"{n} set to {s}",restored:"Backup restored",badJson:"That backup could not be read.",
 src:"Text: Uthmani script (Hafs, Madinah mushaf) from QUL by Tarteel, checked letter by letter against Tanzil Uthmani 1.1.",flagged:"Flagged",unflag:"Ayah unflagged",flagAdded:"Ayah flagged as weak",
-ofN:"{a} of {b}",done:"Done",install:"Install app",iosT:"Install on iPhone or iPad",iosD:"In Safari, tap the Share button, then choose Add to Home Screen.",qfont:"Quran font and size",prevA:"Ayah before"},
+ofN:"{a} of {b}",done:"Done",hello:"Peace be upon you",welcome:"Welcome, {n}",obName:"What should we call you?",obNameP:"Your name",obJuz:"Which juz have you memorized?",obJuzD:"Tap the juz you hold, or use a quarter of the Quran as a shortcut.",q1:"First quarter",q2:"Second quarter",q3:"Third quarter",q4:"Fourth quarter",selAll:"All 30",clear:"Clear",obStr:"How strong is each juz?",obStrD:"A rough guess is fine. You can change any surah later.",obPlan:"Your plan",obPlanD:"Weak portions come back every 1–3 days, strong ones every few weeks. Change the daily amount if you like.",memP:"pages memorized",perDay:"pages a day",cycle:"days for a full round",nextB:"Next",backB:"Back",startB:"Start reviewing",redo:"Redo setup",juzN:"{n} juz",install:"Install app",iosT:"Install on iPhone or iPad",iosD:"In Safari, tap the Share button, then choose Add to Home Screen.",qfont:"Quran font and size",prevA:"Ayah before"},
 ar:{brand:"مراجعة الحفظ",today:"اليوم",hifz:"حفظي",practice:"تدريب",progress:"التقدم",undo:"تراجع",loading:"جارٍ تحميل المصحف…",
 todayT:"مراجعة اليوم",due:"مستحقة اليوم",pages:"صفحات",streak:"أيام متتالية",weakU:"مقاطع ضعيفة",
 mapKey:"كل شريط جزء، وكل قطعة جزء من سورة بحجم صفحاتها. النقطة البيضاء تعني أنها مستحقة.",strong:"قوي",medium:"متوسط",weak:"ضعيف",unrated:"غير مقيّم",
@@ -219,7 +254,7 @@ kRev:"مراجعات في ٧ أيام",kPages:"صفحات في ٣٠ يوماً",
 hardest:"المقاطع الأحوج للعمل",recent:"آخر المراجعات",noLog:"لا مراجعات بعد. ستظهر أول مراجعة هنا.",when:"متى",portion:"المقطع",result:"النتيجة",
 syncA:"محفوظ في حسابك",syncL:"محفوظ على هذا الجهاز فقط",strengthSet:"{n}: {s}",restored:"تم الاسترجاع",badJson:"تعذرت قراءة النسخة.",
 src:"النص: الرسم العثماني (رواية حفص، مصحف المدينة) من مكتبة QUL لـ Tarteel، مطابق حرفاً بحرف لنص تنزيل العثماني ١٫١.",flagged:"معلّمة",unflag:"أُزيل التعليم",flagAdded:"عُلّمت الآية كضعيفة",
-ofN:"{a} من {b}",done:"تم",install:"ثبّت التطبيق",iosT:"التثبيت على آيفون أو آيباد",iosD:"في Safari اضغط زر المشاركة، ثم اختر «إضافة إلى الشاشة الرئيسية».",qfont:"خط المصحف وحجمه",prevA:"الآية السابقة"}};
+ofN:"{a} من {b}",done:"تم",hello:"السلام عليكم",welcome:"أهلاً {n}",obName:"ما اسمك؟",obNameP:"اسمك",obJuz:"ما الأجزاء التي تحفظها؟",obJuzD:"اضغط على الأجزاء التي تحفظها، أو اختر ربعاً من القرآن اختصاراً.",q1:"الربع الأول",q2:"الربع الثاني",q3:"الربع الثالث",q4:"الربع الرابع",selAll:"كل الأجزاء",clear:"مسح",obStr:"ما مستوى حفظك في كل جزء؟",obStrD:"التقدير التقريبي يكفي، ويمكنك تعديل أي سورة لاحقاً.",obPlan:"خطتك",obPlanD:"المقاطع الضعيفة تعود كل ١–٣ أيام، والقوية كل بضعة أسابيع. عدّل الكمية اليومية إن أردت.",memP:"صفحة محفوظة",perDay:"صفحات يومياً",cycle:"يوماً لختمة مراجعة كاملة",nextB:"التالي",backB:"السابق",startB:"ابدأ المراجعة",redo:"أعد الإعداد",juzN:"{n} أجزاء",install:"ثبّت التطبيق",iosT:"التثبيت على آيفون أو آيباد",iosD:"في Safari اضغط زر المشاركة، ثم اختر «إضافة إلى الشاشة الرئيسية».",qfont:"خط المصحف وحجمه",prevA:"الآية السابقة"}};
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -352,7 +387,7 @@ function flagCount(){let n=0;for(const k in S.units)n+=Object.keys(S.units[k].fl
 function renderHero(r){
  const due=dueList();const pages=due.reduce((a,x)=>a+x.u.pages,0);
  const weak=U.filter(u=>rec(u.id).st==="weak").length;
- const title={today:t("todayT"),hifz:t("hifz"),practice:t("practice"),progress:t("progress")}[r];
+ const title={today:S.settings.name?t("welcome",{n:S.settings.name}):t("todayT"),hifz:t("hifz"),practice:t("practice"),progress:t("progress")}[r];
  const rows=[...new Set(U.map(u=>u.j))].map(j=>{
   const us=U.filter(u=>u.j===j);
   return `<div class="mrow"><span>${esc(t("juz"))} ${num(j)}</span><div class="bar">${us.map(u=>{const x=rec(u.id);return `<button class="seg s-${x.st}" style="flex:${u.pages.toFixed(2)}" data-d="${x.due<=today()?1:0}" data-open="${u.id}" title="${esc(uname(u)+" "+range(u)+" · "+t(x.st))}" aria-label="${esc(uname(u)+" "+t(x.st))}"></button>`}).join("")}</div></div>`}).join("");
@@ -389,6 +424,7 @@ function vHifz(){
  <label class="f" for="daily">${esc(t("dailyP"))}<input type="number" id="daily" min="1" max="60" value="${S.settings.daily}" style="max-width:140px"></label>
  <p class="small" style="margin:16px 0 6px">${esc(t("juzIn"))}</p><div class="chips">${Array.from({length:30},(_,i)=>i+1).map(j=>`<button class="jz" aria-pressed="${S.settings.juz.includes(j)}" data-jz="${j}">${num(j)}</button>`).join("")}</div>
  <p class="small" style="margin:16px 0 6px">${esc(t("qfont"))}</p>${fontCtl()}
+ <div style="margin-top:16px"><button class="ghost" id="redo">${esc(t("redo"))}</button></div>
  <h3 style="margin-top:20px">${esc(t("backup"))}</h3><div class="chips"><button class="ghost" id="exp">${esc(t("exportB"))}</button><button class="ghost" id="imp">${esc(t("importB"))}</button></div>
  <textarea id="bk" aria-label="${esc(t("backup"))}" style="margin-top:8px"></textarea></div>`;
 }
@@ -526,6 +562,7 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("button,[data-open]");if(!b)return;
  const d=b.dataset;
  if(d.open&&!X&&!P){openSes(d.open);return}
+ if(b.id==="redo"){openOnb();return}
  if(d.fs){S.settings.qs=Math.round(Math.max(.8,Math.min(1.8,(S.settings.qs||1.1)+(+d.fs)*.1))*10)/10;putSettings();applyFont();if(X)drawSes();else render();return}
  if(b.id==="showAll"){showAll=true;render();return}
  if(d.prac){openPrac(d.prac);return}
@@ -575,6 +612,53 @@ document.addEventListener("input",e=>{
 });
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(X)closeSes();else if(P)closePrac()}});
 
+/* ---------- welcome & setup ---------- */
+const QUART=[[1,7],[8,15],[16,22],[23,30]];
+let O=null;
+function juzPages(j){if(!Q)return 20;const J=Q.j,[s0,a0]=J[j-1],[s1,a1]=j<30?J[j]:[115,1];let w=0;for(let s=s0;s<=Math.min(s1,114);s++){const from=s===s0?a0:1,to=s===s1?a1-1:Q.a[s-1].length;for(let i=from;i<=to;i++)w+=words(Q.a[s-1][i-1]).length}return w*PPW}
+function splash(){
+ const sp=$("#splash");$("#spHi").textContent=t("hello");$("#spNm").textContent=S.settings.name?t("welcome",{n:S.settings.name}):t("brand");
+ let gone=false;const hide=()=>{if(gone)return;gone=true;sp.classList.add("out");setTimeout(()=>sp.remove(),550);if(!S.settings.onboarded)openOnb()};
+ sp.onclick=hide;setTimeout(hide,matchMedia("(prefers-reduced-motion: reduce)").matches?900:2300);
+}
+function openOnb(){O={step:0,name:S.settings.name||"",juz:new Set(S.settings.onboarded?S.settings.juz:[]),jst:{...S.settings.jst},daily:0};$("#onb").classList.add("on");drawOnb()}
+function drawOnb(){
+ const st=O.step,steps=`<div class="steps">${[0,1,2,3].map(i=>`<i class="${i<=st?"on":""}"></i>`).join("")}</div>`;
+ const seg=(cur,j)=>`<span class="seg3">${STR.map(x=>`<button class="b-${x}" aria-pressed="${cur===x}" data-ojs="${j}" data-v="${x}">${esc(t(x))}</button>`).join("")}</span>`;
+ const js=[...O.juz].sort((a,b)=>a-b);
+ let b="";
+ if(st===0)b=`<h1>${esc(t("obName"))}</h1><input type="text" id="oname" autocomplete="given-name" placeholder="${esc(t("obNameP"))}" value="${esc(O.name)}" maxlength="40">`;
+ else if(st===1)b=`<h1>${esc(t("obJuz"))}</h1><p>${esc(t("obJuzD"))}</p><div class="qs">${QUART.map(([a,z],i)=>{const all=Array.from({length:z-a+1},(_,k)=>a+k).every(j=>O.juz.has(j));return `<button data-oq="${i}" aria-pressed="${all}">${esc(t("q"+(i+1)))}<small>${esc(t("juz"))} ${num(a)}–${num(z)}</small></button>`}).join("")}</div>
+  <div class="jg">${Array.from({length:30},(_,i)=>i+1).map(j=>`<button data-oj="${j}" aria-pressed="${O.juz.has(j)}">${num(j)}</button>`).join("")}</div>
+  <div class="nav2" style="margin-top:12px;justify-content:flex-start"><button class="ghost" id="oall">${esc(t("selAll"))}</button><button class="ghost" id="oclr">${esc(t("clear"))}</button><span style="align-self:center">${esc(t("juzN",{n:num(O.juz.size)}))}</span></div>`;
+ else if(st===2)b=`<h1>${esc(t("obStr"))}</h1><p>${esc(t("obStrD"))}</p><div class="nav2" style="margin:0 0 8px;justify-content:flex-start"><span>${esc(t("setAll"))}</span>${seg("","all")}</div>${js.map(j=>`<div class="jr"><span>${esc(t("juz"))} ${num(j)}</span>${seg(O.jst[j]||"medium",j)}</div>`).join("")}`;
+ else{const P=js.reduce((a,j)=>a+juzPages(j),0);if(!O.daily)O.daily=Math.max(2,Math.min(40,Math.round(P/14)));
+  b=`<h1>${esc(t("obPlan"))}${O.name?" · "+esc(O.name):""}</h1><p>${esc(t("obPlanD"))}</p><div class="plan2"><div><b>${num(Math.round(P))}</b>${esc(t("memP"))}</div><div><b><span class="step"><button data-od="-1" aria-label="-">−</button>${num(O.daily)}<button data-od="1" aria-label="+">+</button></span></b>${esc(t("perDay"))}</div><div><b>${num(Math.ceil(P/O.daily))}</b>${esc(t("cycle"))}</div></div>
+  <div class="dist" style="height:26px">${STR.map(x=>{const w=js.filter(j=>(O.jst[j]||"medium")===x).reduce((a,j)=>a+juzPages(j),0);return `<div class="s-${x}" style="width:${w/P*100}%"></div>`}).join("")}</div>`}
+ const can=st===1?O.juz.size>0:true;
+ $("#onb").innerHTML=`<div class="box">${steps}${b}<div class="nav2">${st?`<button class="ghost" id="oback">${esc(t("backB"))}</button>`:"<span></span>"}<button class="go2" id="onext" ${can?"":"disabled"}>${esc(t(st===3?"startB":"nextB"))}</button></div></div>`;
+ if(st===0){const i=$("#oname");i.oninput=()=>{O.name=i.value.trim()};i.onkeydown=e=>{if(e.key==="Enter")$("#onext").click()};setTimeout(()=>i.focus(),50)}
+}
+function finishOnb(){
+ const js=[...O.juz].sort((a,b)=>a-b);
+ S.settings={...S.settings,name:O.name,juz:js,jst:Object.fromEntries(js.map(j=>[j,O.jst[j]||"medium"])),daily:O.daily,onboarded:true,seen:true};
+ putSettings();
+ if(Q){buildUnits();
+  for(const u of U){const want=S.settings.jst[u.j];const r=S.units[u.id];
+   if(!r)continue; if(r.st!==want){const n={...r,st:want};if(n.due>addD(today(),CAP[want]))n.due=addD(today(),CAP[want]);putUnit(u.id,n)}}}
+ $("#onb").classList.remove("on");O=null;location.hash="#today";render();
+}
+document.getElementById("onb").addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b||!O)return;const d=b.dataset;
+ if(b.id==="onext"){if(O.step===3)finishOnb();else{O.step++;drawOnb()}return}
+ if(b.id==="oback"){O.step--;drawOnb();return}
+ if(d.oq){const [a,z]=QUART[+d.oq];const r=Array.from({length:z-a+1},(_,k)=>a+k);const all=r.every(j=>O.juz.has(j));r.forEach(j=>all?O.juz.delete(j):O.juz.add(j));drawOnb();return}
+ if(d.oj){const j=+d.oj;O.juz.has(j)?O.juz.delete(j):O.juz.add(j);drawOnb();return}
+ if(b.id==="oall"){for(let j=1;j<=30;j++)O.juz.add(j);drawOnb();return}
+ if(b.id==="oclr"){O.juz.clear();drawOnb();return}
+ if(d.ojs){if(d.ojs==="all")O.juz.forEach(j=>O.jst[j]=d.v);else O.jst[+d.ojs]=d.v;drawOnb();return}
+ if(d.od){O.daily=Math.max(1,Math.min(60,O.daily+(+d.od)));drawOnb();return}
+},true);
 /* ---------- install ---------- */
 let bip=null;
 const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
@@ -587,7 +671,7 @@ ib.onclick=async()=>{if(bip){bip.prompt();try{await bip.userChoice}catch(e){}bip
 $("#ihclose").onclick=()=>{$("#ihelp").hidden=true};
 if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude/.test(location.host)){navigator.serviceWorker.register("sw.js").catch(e=>console.warn(e))}
 /* ---------- load ---------- */
-applyFont();setLang();
+applyFont();setLang();splash();
 (async()=>{
  try{
   const res=await fetch("quran.json");const total=1366922;const rd=res.body.getReader();const parts=[];let got=0;

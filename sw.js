@@ -1,4 +1,4 @@
-const V = "hifz-v3";
+const V = "hifz-v4";
 const SHELL = ["./", "index.html", "quran.json", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
