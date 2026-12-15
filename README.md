@@ -22,4 +22,4 @@ Progress is saved in your browser (localStorage). Use **Settings → Backup** to
 
 ## Siraj (word meanings)
 
-The app can open *al-Siraj fi Bayan Gharib al-Quran* (Dr. Muhammad al-Khudairi) at the page for the surah being reviewed. The book itself is not in this repository: each user picks their own PDF copy once, and it is kept in that browser only. Surah start pages are taken from the book's index; pages inside a surah are estimated. PDF rendering uses [PDF.js](https://mozilla.github.io/pdf.js/) 3.11.174 (Apache 2.0), in `vendor/`.
+The app can open *al-Siraj fi Bayan Gharib al-Quran* (Dr. Muhammad al-Khudairi) at the page for the surah being reviewed. The book is included as `siraj.pdf` (shared with permission) and opens automatically; a user can also pick their own copy instead. Surah start pages are taken from the book's index; pages inside a surah are estimated. PDF rendering uses [PDF.js](https://mozilla.github.io/pdf.js/) 3.11.174 (Apache 2.0), in `vendor/`.

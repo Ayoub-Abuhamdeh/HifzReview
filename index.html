@@ -504,7 +504,7 @@ async function sjLoad(blob){
  if(P&&P.kind==="siraj")drawPrac();
 }
 function sjOpen(page){
- if(SJF.state==="init"){SJF.state="loading";idbGet("siraj").then(b=>{if(b)sjLoad(b);else{SJF.state="none";if(P&&P.kind==="siraj")drawPrac()}}).catch(()=>{SJF.state="none";if(P&&P.kind==="siraj")drawPrac()})}
+ if(SJF.state==="init"){SJF.state="loading";idbGet("siraj").then(b=>{if(b)return sjLoad(b);return fetch("siraj.pdf").then(r=>{if(!r.ok)throw 0;return r.blob()}).then(sjLoad)}).catch(()=>{SJF.state="none";if(P&&P.kind==="siraj")drawPrac()}).catch(()=>{SJF.state="none";if(P&&P.kind==="siraj")drawPrac()})}
  P={kind:"siraj",n:0,ok:0,page};$("#ses").classList.add("on");document.body.style.overflow="hidden";drawPrac();
 }
 let sjTask=null;
